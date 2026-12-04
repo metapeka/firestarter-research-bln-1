@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таксисты, курьеры, дальнобойщики — сводный отчёт · 02.12.2026</title>
+<meta name="description" content="Синтез двух исследований: рынок сервисов вокруг таксистов, курьеров и грузоперевозчиков и боли таксистов Москвы. Цифры, ниши, экономика и MVP.">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#f4ede1;
+  --paper-2:#efe5d5;
+  --card:#fffdf8;
+  --ink:#16293b;
+  --ink-2:#253b4f;
+  --muted:#5d6f80;
+  --line:#e2d6c3;
+  --line-2:#eee5d7;
+  --orange:#e8602c;
+  --orange-2:#c8491c;
+  --orange-3:#a83c14;
+  --sage:#4d6044;
+  --sage-2:#7d9070;
+  --gold:#e9b85c;
+  --red:#a83c14;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(22,41,59,.07);
+  --font-sans:"Inter",-apple-system,"Segoe UI",Arial,sans-serif;
+  --font-serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:16px/1.6 var(--font-sans);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{color:var(--orange-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.serif{font-family:var(--font-serif)}
+
+/* Hero */
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:64px 0 48px;
+  color:#fff8ec;
+  background:
+    radial-gradient(1100px 560px at 82% -10%,rgba(232,96,44,.30),transparent 62%),
+    radial-gradient(900px 520px at -5% 110%,rgba(125,144,112,.26),transparent 60%),
+    var(--ink);
+  border-bottom:5px solid var(--orange);
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,248,236,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,248,236,.055) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.95),transparent 88%);
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.95),transparent 88%);
+  pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:1}
+.hero__eyebrow{
+  margin:0 0 14px;
+  color:var(--gold);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+.hero h1{
+  margin:0;
+  max-width:940px;
+  font-family:var(--font-serif);
+  font-size:clamp(38px,5.2vw,64px);
+  font-weight:600;
+  line-height:1.04;
+  letter-spacing:-.01em;
+}
+.hero__lead{
+  margin:22px 0 0;
+  max-width:790px;
+  color:#dfe7ee;
+  font-size:18px;
+  line-height:1.55;
+}
+.hero__meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:24px;
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:.03em;
+}
+.hero__meta span,
+.hero__meta a{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 10px;
+  border:1px solid rgba(255,248,236,.22);
+  border-radius:999px;
+  color:#e9eef2;
+  text-decoration:none;
+  background:rgba(255,248,236,.045);
+}
+.hero__meta a:hover{border-color:var(--gold);color:var(--gold)}
+.kpis{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:1px;
+  margin-top:36px;
+  border:1px solid rgba(255,248,236,.18);
+  border-radius:14px;
+  overflow:hidden;
+  background:rgba(255,248,236,.16);
+}
+.kpi{background:rgba(22,41,59,.58);padding:16px 14px}
+.kpi b{
+  display:block;
+  color:#fff8ec;
+  font-family:var(--font-serif);
+  font-size:26px;
+  font-weight:600;
+  line-height:1.1;
+  white-space:nowrap;
+}
+.kpi span{
+  display:block;
+  margin-top:6px;
+  color:#c8d4de;
+  font-size:11px;
+  line-height:1.35;
+}
+
+/* Sticky nav */
+.toc{
+  position:sticky;
+  top:0;
+  z-index:30;
+  border-bottom:1px solid var(--line);
+  background:rgba(244,237,225,.94);
+  backdrop-filter:blur(12px);
+}
+.toc__in{
+  display:flex;
+  gap:18px;
+  max-width:1180px;
+  margin:0 auto;
+  padding:10px 24px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.toc__in::-webkit-scrollbar{display:none}
+.toc a{
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.toc a:hover{color:var(--orange-2)}
+
+/* Mobile nav */
+.toc__mobile{display:none;position:relative}
+.toc__mobile summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 0;
+  cursor:pointer;
+  list-style:none;
+  color:var(--ink-2);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+.toc__mobile summary::-webkit-details-marker{display:none}
+.toc__mobile summary::after{
+  content:"▾";
+  color:var(--orange);
+  font-size:14px;
+  line-height:1;
+  transition:transform .2s ease;
+}
+.toc__mobile[open] summary::after{transform:rotate(180deg)}
+.toc__mobile-list{
+  position:absolute;
+  left:0;
+  right:0;
+  top:100%;
+  z-index:40;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 14px;
+  max-height:70vh;
+  overflow:auto;
+  padding:8px 14px 12px;
+  border:1px solid var(--line);
+  border-top:0;
+  border-radius:0 0 14px 14px;
+  background:var(--card);
+  box-shadow:var(--shadow);
+}
+.toc__mobile-list a{
+  padding:9px 0;
+  border-bottom:1px solid var(--line-2);
+  color:var(--ink-2);
+  font-size:12.5px;
+  font-weight:600;
+  text-decoration:none;
+}
+.toc__mobile-list a:hover{color:var(--orange-2)}
+
+/* Sections */
+section{padding:58px 0 0;scroll-margin-top:56px}
+.sec-head{max-width:880px;margin-bottom:24px}
+.eyebrow{
+  margin:0 0 10px;
+  color:var(--orange-2);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+h2{
+  margin:0 0 12px;
+  font-family:var(--font-serif);
+  font-size:clamp(28px,3.3vw,40px);
+  font-weight:600;
+  line-height:1.12;
+  letter-spacing:-.01em;
+}
+h3{
+  margin:0 0 8px;
+  font-size:17px;
+  font-weight:700;
+  line-height:1.35;
+}
+.lede{
+  margin:0;
+  max-width:800px;
+  color:var(--muted);
+  font-size:16.5px;
+  line-height:1.55;
+}
+p{margin:0 0 12px}
+p:last-child{margin-bottom:0}
+
+/* Grids */
+.grid{display:grid;gap:18px}
+.grid > *{min-width:0}
+.grid--2{grid-template-columns:repeat(2,1fr)}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+.grid--2-1{grid-template-columns:1.25fr .75fr}
+
+/* Cards */
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:var(--shadow);
+}
+.card__top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card__num{
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.card h3{font-family:var(--font-serif);font-size:22px;font-weight:600;margin-bottom:6px}
+.card__scale{
+  margin:0 0 14px;
+  color:var(--orange-2);
+  font-size:12.5px;
+  font-weight:600;
+  line-height:1.45;
+}
+.facts{display:grid;gap:10px;margin:0}
+.facts div{display:grid;grid-template-columns:72px 1fr;gap:10px}
+.facts dt{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.facts dd{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+
+/* Chips */
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:2px 8px;
+  border-radius:999px;
+  border:1px solid transparent;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.03em;
+  line-height:1.65;
+  white-space:nowrap;
+}
+.chip--orange{background:#fde7dc;border-color:#f6c9b4;color:#a83c14}
+.chip--sage{background:#e6ece1;border-color:#cbd6c2;color:#3f5236}
+.chip--gold{background:#fbf0d6;border-color:#efd9a4;color:#7a5a12}
+.chip--ink{background:#e7edf2;border-color:#cfdae3;color:#253b4f}
+.chip--red{background:#f8e1dc;border-color:#eec3ba;color:#8f2c1d}
+.chip--muted{background:#eee8dd;border-color:#ddd2c0;color:#5d6f80}
+
+/* Calls */
+.callout{
+  margin:18px 0;
+  padding:16px 20px;
+  border-left:3px solid var(--orange);
+  border-radius:0 12px 12px 0;
+  background:#fdf0e9;
+  color:var(--ink-2);
+  font-size:14.5px;
+  line-height:1.55;
+}
+.callout b{display:block;margin-bottom:3px;color:var(--orange-3)}
+.callout--ink{border-color:var(--ink);background:#eef2f5}
+.callout--ink b{color:var(--ink)}
+.callout--sage{border-color:var(--sage);background:#eef2ea}
+.callout--sage b{color:var(--sage)}
+.callout--gold{border-color:#c99a34;background:#fbf3df}
+.callout--gold b{color:#7a5a12}
+
+/* Conclusions */
+.conclusions{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+.conclusion{
+  display:grid;
+  grid-template-columns:54px 1fr;
+  gap:14px;
+  padding:18px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+.conclusion__num{
+  color:var(--orange);
+  font-family:var(--font-serif);
+  font-size:28px;
+  font-weight:600;
+  line-height:1;
+}
+.conclusion h3{font-size:15.5px;margin:0 0 4px}
+.conclusion p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+
+/* Tables */
+.table-wrap{
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--card);
+  box-shadow:var(--shadow);
+  margin-top:16px;
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:700px}
+caption{
+  caption-side:top;
+  padding:15px 16px 0;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-align:left;
+  text-transform:uppercase;
+}
+th{
+  padding:12px 14px;
+  border-bottom:1px solid var(--line);
+  background:#faf5ec;
+  color:var(--muted);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-align:left;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+td{
+  padding:12px 14px;
+  border-bottom:1px solid var(--line-2);
+  vertical-align:top;
+  line-height:1.5;
+}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#fdf8f0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.cell-strong{font-weight:700;color:var(--ink)}
+.cell-muted{color:var(--muted);font-size:12.5px}
+.row-accent td:first-child{box-shadow:inset 3px 0 0 var(--orange)}
+.table-note{margin:10px 0 0;color:var(--muted);font-size:12px}
+
+/* Charts */
+.chart{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+.chart h3{font-size:15px;margin:0 0 2px}
+.chart .sub{margin:0 0 16px;color:var(--muted);font-size:12px;line-height:1.45}
+.chart-note{margin:12px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+.chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chart-scroll-hint{display:none}
+
+/* CSS bars */
+.bars{display:grid;gap:11px}
+.bar-row{
+  display:grid;
+  grid-template-columns:minmax(140px,210px) 1fr 58px;
+  align-items:center;
+  gap:12px;
+  font-size:13px;
+}
+.bar-label{color:var(--ink-2);line-height:1.3}
+.bar-track{height:12px;border-radius:999px;background:#efe6d6;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:var(--sage-2)}
+.bar-fill--accent{background:var(--orange)}
+.bar-fill--muted{background:#c9bdab}
+.bar-fill--gold{background:#d9b56a}
+.bar-fill--ink{background:var(--ink-2)}
+.bar-value{color:var(--ink);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+
+/* Donut */
+.donut{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.donut svg{width:190px;height:190px;flex:0 0 auto}
+.legend{display:grid;gap:7px;min-width:190px;flex:1}
+.legend__row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.legend__dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.legend__row b{margin-left:auto;font-variant-numeric:tabular-nums}
+
+/* Flow */
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:10px;margin:18px 0}
+.flow__item{
+  padding:16px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+.flow__item span{
+  display:block;
+  margin-bottom:4px;
+  color:var(--orange-2);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.12em;
+}
+.flow__item b{display:block;margin-bottom:3px;font-size:14px}
+.flow__item p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.45}
+.flow__arrow{display:flex;align-items:center;justify-content:center;color:var(--orange);font-size:20px}
+
+/* Mini hypothesis cards */
+.mini{display:grid;grid-template-columns:66px 1fr;gap:14px;align-items:start}
+.mini__score{
+  color:var(--orange);
+  font-family:var(--font-serif);
+  font-size:26px;
+  font-weight:600;
+  line-height:1;
+}
+.mini__score small{display:block;color:var(--muted);font-family:var(--font-sans);font-size:10px;font-weight:700;letter-spacing:.05em}
+.mini h3{font-size:15.5px;margin:0 0 4px}
+.mini p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+
+/* Risks */
+.risk{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+}
+.risk h3{font-size:14.5px;margin:0 0 4px}
+.risk p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+
+/* Steps */
+.steps{display:grid;gap:0;margin:18px 0 0 6px;border-left:2px solid var(--line)}
+.step{position:relative;padding:0 0 22px 26px}
+.step:last-child{padding-bottom:0}
+.step::before{
+  content:"";
+  position:absolute;
+  left:-7px;
+  top:4px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--orange);
+  border:2px solid var(--paper);
+}
+.step b{display:block;margin-bottom:2px;font-size:14.5px}
+.step span{color:var(--muted);font-size:13px;line-height:1.5}
+
+/* Sources */
+.sources{columns:2;column-gap:30px;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.sources ol{margin:0;padding-left:20px}
+.sources li{break-inside:avoid;margin-bottom:6px}
+.sources a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid #d8ccb9}
+.sources a:hover{color:var(--orange-2);border-color:var(--orange)}
+
+/* Footer */
+.footer{
+  margin-top:64px;
+  padding:28px 0 40px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+.footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+.footer a{color:var(--ink-2)}
+
+/* Responsive */
+@media (max-width:980px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .grid--3{grid-template-columns:1fr}
+  .grid--2,.grid--2-1{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .flow__arrow{display:none}
+  .toc__in{display:none}
+  .toc__mobile{display:block;max-width:1180px;margin:0 auto;padding:0 24px}
+}
+@media (max-width:680px){
+  .wrap{padding:0 18px}
+  .toc__mobile{padding:0 18px}
+  .hero{padding:46px 0 38px}
+  .hero__lead{font-size:16px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .conclusions{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:120px 1fr 52px;gap:8px;font-size:12px}
+  .sources{columns:1}
+  .donut svg{width:160px;height:160px}
+  .chart-scroll{margin:0 -20px;padding:0 20px}
+  .chart-scroll svg{min-width:620px}
+  .chart-scroll-hint{display:block;margin:0 0 8px;color:var(--orange-2);font-size:11px;font-weight:700;letter-spacing:.04em;text-align:right}
+  section{padding-top:44px}
+}
+
+/* Print */
+@media print{
+  body{background:#fff}
+  .toc{display:none}
+  .hero{background:var(--ink)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card,.chart,.callout,.table-wrap,.risk,.flow__item{box-shadow:none;break-inside:avoid}
+  section{padding-top:26px}
+  .sources{columns:2}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="hero__eyebrow">Research brief · 02.12.2026</p>
+    <h1>Водители, курьеры, дальнобойщики: где деньги и что строить</h1>
+    <p class="hero__lead">Синтез двух исследований: рынок сервисов вокруг водителей и боли таксистов Москвы. Только цифры, ниши и решения — без пересказа.</p>
+    <div class="hero__meta">
+      <span>2 исследования</span>
+      <span>127 позиций в источниках</span>
+      <span>фокус: РФ и Москва</span>
+      <a href="research-driver-services-2026-12-02.md">исходник: рынок</a>
+      <a href="research-moscow-taxi-pains-2026-12-02.md">исходник: Москва</a>
+    </div>
+    <div class="kpis" aria-label="Ключевые цифры">
+      <div class="kpi"><b>87,4 тыс.</b><span>такси в Москве</span></div>
+      <div class="kpi"><b>~46 тыс.</b><span>машин на линии ежедневно</span></div>
+      <div class="kpi"><b>~1,5 млн</b><span>курьеров в России (оценка)</span></div>
+      <div class="kpi"><b>130 тыс.</b><span>дефицит водителей такси</span></div>
+      <div class="kpi"><b>4 990 ₽</b><span>STAX PRO, месяц</span></div>
+      <div class="kpi"><b>2–4 нед.</b><span>MVP на VPS</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Разделы отчёта">
+  <details class="toc__mobile">
+    <summary>Разделы отчёта</summary>
+    <div class="toc__mobile-list">
+      <a href="#summary">Главное</a>
+      <a href="#market">Рынок</a>
+      <a href="#moscow">Москва</a>
+      <a href="#economics">Экономика</a>
+      <a href="#apps">Сторы</a>
+      <a href="#hypotheses">Гипотезы</a>
+      <a href="#build">Что строить</a>
+      <a href="#world">Мир</a>
+      <a href="#risks">Риски</a>
+      <a href="#next">План</a>
+      <a href="#sources">Источники</a>
+    </div>
+  </details>
+  <div class="toc__in">
+    <a href="#summary">Главное</a>
+    <a href="#market">Рынок</a>
+    <a href="#moscow">Москва</a>
+    <a href="#economics">Экономика</a>
+    <a href="#apps">Сторы</a>
+    <a href="#hypotheses">Гипотезы</a>
+    <a href="#build">Что строить</a>
+    <a href="#world">Мир</a>
+    <a href="#risks">Риски</a>
+    <a href="#next">План</a>
+    <a href="#sources">Источники</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- SUMMARY -->
+  <section id="summary">
+    <div class="sec-head">
+      <p class="eyebrow">Executive summary</p>
+      <h2>Главное за две минуты</h2>
+      <p class="lede">Подписки дешёвые, деньги — в транзакциях и B2B. В такси подписка уже есть, но она про агрегатор. У курьеров сервисного слоя нет. У дальнобойщиков есть биржа, но нет дороги.</p>
+    </div>
+
+    <div class="callout callout--orange">
+      <b>Одной фразой</b>
+      Лучший вход для малой команды — клуб водителя с юрпомощью и партнёрскими скидками плюс калькулятор «чистыми за смену». В Москве сначала имеет смысл проверка парка или поиск сменщика: там номер телефона становится репутацией, а не просто логином.
+    </div>
+
+    <div class="conclusions">
+      <div class="conclusion">
+        <div class="conclusion__num">01</div>
+        <div>
+          <h3>Деньги — в транзакциях и B2B</h3>
+          <p>Подписки $5–20/мес почти не получают венчурных денег. Живут ребейты АЗС, интерчейндж, спред, факторинг и комиссия.</p>
+        </div>
+      </div>
+      <div class="conclusion">
+        <div class="conclusion__num">02</div>
+        <div>
+          <h3>В такси подписка уже есть</h3>
+          <p>STAX PRO — 4 990 ₽/мес: лицензия, ИП, подключение, ЭПЛ. Но это не клуб, а привязка к парку и агрегатору.</p>
+        </div>
+      </div>
+      <div class="conclusion">
+        <div class="conclusion__num">03</div>
+        <div>
+          <h3>Курьеры — самая пустая ниша</h3>
+          <p>~1,5 млн человек, почти все самозанятые или ИП. Льготы дают только платформы и только на смене; независимого слоя нет.</p>
+        </div>
+      </div>
+      <div class="conclusion">
+        <div class="conclusion__num">04</div>
+        <div>
+          <h3>Дальнобойщики: биржа есть, сервисов нет</h3>
+          <p>ATI.SU — 150 тыс. грузов и 100 тыс. машин в день. Аналогов Trucker Path и Mudflap нет; ЭПД обязателен с 01.09.2026.</p>
+        </div>
+      </div>
+      <div class="conclusion">
+        <div class="conclusion__num">05</div>
+        <div>
+          <h3>Не воевать с платформами</h3>
+          <p>Para закрылся, Mystro потерял репутацию. Выживают те, кто снижает издержки, разбирает бумаги и продаёт B2B.</p>
+        </div>
+      </div>
+      <div class="conclusion">
+        <div class="conclusion__num">06</div>
+        <div>
+          <h3>Вход для VPS-команды</h3>
+          <p>Клуб + «чистыми за смену»: 490–990 ₽/мес для таксистов, 199–399 ₽ для курьеров. Безубыточность клуба — 300–400 членов.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKET -->
+  <section id="market">
+    <div class="sec-head">
+      <p class="eyebrow">Карта рынка</p>
+      <h2>Три сегмента — три разные пустоты</h2>
+      <p class="lede">Рынок делится на информацию, транзакции и комплаенс. Малой команде доступны информация и часть комплаенса; транзакции требуют капитала, лицензий или поля.</p>
+    </div>
+
+    <div class="grid grid--3">
+      <article class="card">
+        <div class="card__top"><span class="chip chip--orange">Такси</span><span class="card__num">Москва / РФ</span></div>
+        <h3>87,4 тыс. авто в Москве</h3>
+        <p class="card__scale">~46 тыс. на линии · ~1 млн водителей в РФ · дефицит 130 тыс.</p>
+        <dl class="facts">
+          <div><dt>Платят</dt><dd>STAX 4 990 ₽/мес, ЭПЛ 800 ₽/мес, юристы, аналитика 45 ₽/нед.</dd></div>
+          <div><dt>Обязательно</dt><dd>ОСГОП с 01.09.2024: ~3 392 ₽/год; штраф 5–40 тыс. ₽.</dd></div>
+          <div><dt>Пусто</dt><dd>Горизонтальный клуб, проверка парка, поиск сменщика.</dd></div>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="card__top"><span class="chip chip--sage">Курьеры</span><span class="card__num">РФ</span></div>
+        <h3>~1,5 млн человек</h3>
+        <p class="card__scale">16 тыс.+ организаций · 773 млн отправлений в 2025 · почти все самозанятые/ИП</p>
+        <dl class="facts">
+          <div><dt>Платят</dt><dd>Только платформенные льготы; страховка вне смены 400–635 ₽/мес.</dd></div>
+          <div><dt>Пусто</dt><dd>Независимый сервисный слой: юрпомощь, налоги, экипировка, аренда.</dd></div>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="card__top"><span class="chip chip--gold">Грузы</span><span class="card__num">РФ</span></div>
+        <h3>200 тыс. участников ATI.SU</h3>
+        <p class="card__scale">150 тыс. грузов и 100 тыс. машин в день · индекс FTL 1 866 пунктов</p>
+        <dl class="facts">
+          <div><dt>Платят</dt><dd>ATI.SU 2 750–19 900 ₽/30 дней; API 8–15 тыс. ₽.</dd></div>
+          <div><dt>Пусто</dt><dd>Trucker Path/Mudflap-аналоги, ЭПД для мелких ИП, сервисы в дороге.</dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Кто уже продаёт подписку</caption>
+        <thead>
+          <tr><th>Продукт</th><th>Что даёт</th><th>Цена</th><th>Вывод</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="cell-strong">STAX PRO</td><td>Лицензия, ведение ИП, подключение к заказам, ЭПЛ</td><td>4 990 ₽/мес</td><td>Привязан к парку и Яндексу</td></tr>
+          <tr><td class="cell-strong">STAX ЭПЛ</td><td>Электронный путевой лист</td><td>33 ₽/лист или 800 ₽/мес</td><td>Узкий продукт</td></tr>
+          <tr><td class="cell-strong">ATI.SU</td><td>Биржа грузов</td><td>2 750–19 900 ₽/30 дней</td><td>Только грузы</td></tr>
+          <tr><td class="cell-strong">Gridwise</td><td>Аналитика заработка, аэропорты, события</td><td>$14,99/мес; $9 при годовой</td><td>США, жив</td></tr>
+          <tr><td class="cell-strong">Mystro</td><td>Мультиаппинг, автопринятие заказов</td><td>$18,99/мес</td><td>США, репутация просела</td></tr>
+          <tr><td class="cell-strong">ТаксиНетто</td><td>Расчёт заработка</td><td>45 ₽/нед после недели</td><td>РФ, мелкий</td></tr>
+          <tr><td class="cell-strong">SprosTaxi</td><td>Аналитика по заказам</td><td>149–2 690 ₽ за период</td><td>РФ, мелкий</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Вывод: подписка в такси уже существует, но продаётся как подключение к агрегатору, а не как защита и снижение издержек. Горизонтальный клуб с юрпомощью, страховкой и скидками свободен.</p>
+  </section>
+
+  <!-- MOSCOW -->
+  <section id="moscow">
+    <div class="sec-head">
+      <p class="eyebrow">Москва</p>
+      <h2>Боли таксистов: что массово и что не закрыто</h2>
+      <p class="lede">Восемь болей, которые повторяются в интервью, отзывах и чатах. Приложением не решаются комиссия и блокировки; проверка парка и поиск сменщика — свободны.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Рейтинг болей: цифры и кто закрывает</caption>
+        <thead>
+          <tr><th>Боль</th><th>Что происходит</th><th>Кто закрывает</th><th>Приложением?</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cell-strong">Комиссия и удержания</td>
+            <td>22,37–25,42% агрегатор; парк добавляет 1,4–15%; платные опции — до +18%. В кейсах итог доходит до 27–50%.</td>
+            <td>Агрегатор, парк</td>
+            <td><span class="chip chip--muted">нет</span></td>
+          </tr>
+          <tr>
+            <td class="cell-strong">Аренда и депозит</td>
+            <td>1,7–3,3 тыс. ₽/сутки; залог 15–30 тыс. ₽; депозит 200–500 ₽/сутки. Невозвраты и списания за «повреждения».</td>
+            <td>Парк, юристы</td>
+            <td><span class="chip chip--gold">частично</span></td>
+          </tr>
+          <tr>
+            <td class="cell-strong">Штрафы за парковку</td>
+            <td>5 тыс. ₽ физлицу, 50 тыс. ₽ юрлицу. Парк блокирует 25 тыс. ₽ на балансе и списывает по 1 тыс. ₽/день.</td>
+            <td>Парк, МАДИ, суд</td>
+            <td><span class="chip chip--muted">нет</span></td>
+          </tr>
+          <tr>
+            <td class="cell-strong">Блокировки и приоритет</td>
+            <td>−20 баллов приоритета без объяснения; блокировка на 6 часов или 7–30 дней. Правила непрозрачны.</td>
+            <td>Агрегатор</td>
+            <td><span class="chip chip--muted">нет</span></td>
+          </tr>
+          <tr>
+            <td class="cell-strong">Поиск сменщика</td>
+            <td>376 тем и 850 сообщений на forum.taxi; многие темы без ответов. Ищут в Telegram, VK и на Авито.</td>
+            <td>Forum.taxi, VK, Авито</td>
+            <td><span class="chip chip--muted">нет</span></td>
+          </tr>
+          <tr>
+            <td class="cell-strong">Проверка парка</td>
+            <td>241 отзыв на nahjob со средним 2,1/5; отзывы разбросаны по Otzovik, 2ГИС и картам. TG-канал на 384 подписчика неактивен.</td>
+            <td>Otzovik, 2ГИС, сарафан</td>
+            <td><span class="chip chip--muted">нет</span></td>
+          </tr>
+          <tr>
+            <td class="cell-strong">Медосмотры и здоровье</td>
+            <td>80% не проходят предрейсовые осмотры; 76% считают их формальными, 60,5% — бесполезными. Смены 12–15 часов.</td>
+            <td>Никто системно</td>
+            <td><span class="chip chip--muted">нет</span></td>
+          </tr>
+          <tr>
+            <td class="cell-strong">Юрпомощь</td>
+            <td>3 бесплатные консультации в месяц у Яндекс Про; дальше — частные юристы. Независимой подписки нет.</td>
+            <td>Агрегатор, частники</td>
+            <td><span class="chip chip--gold">частично</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout--ink">
+      <b>Почему номер телефона — не замок, а ключ</b>
+      SMS-код можно получить на любой номер: сам по себе вход ничего не удерживает. Номер становится ключом только тогда, когда к нему привязаны деньги, статус или репутация. Поэтому два лучших продукта для Москвы — проверка парка и поиск сменщика: там один номер = один водитель = одна история.
+    </div>
+  </section>
+
+  <!-- ECONOMICS -->
+  <section id="economics">
+    <div class="sec-head">
+      <p class="eyebrow">Экономика</p>
+      <h2>Смена, доход и разрыв между обещанием и фактом</h2>
+      <p class="lede">В Москве цена поездки уходит на комиссию, топливо и аренду. У курьеров разрыв между вакансией и фактической выплатой — в разы.</p>
+    </div>
+
+    <div class="grid grid--2">
+      <div class="chart">
+        <h3>Куда уходит цена поездки</h3>
+        <p class="sub">Среднее по России; в Москве комиссия агрегатора выше.</p>
+        <div class="donut">
+          <svg viewBox="0 0 220 220" role="img" aria-labelledby="donutTitle donutDesc">
+            <title id="donutTitle">Структура цены поездки, среднее по России</title>
+            <desc id="donutDesc">Комиссия 20%, топливо 20%, аренда 20%, водителю 30%, прочее 10%.</desc>
+            <circle cx="110" cy="110" r="78" fill="none" stroke="#efe6d6" stroke-width="26"/>
+            <g transform="rotate(-90 110 110)" fill="none" stroke-width="26">
+              <circle cx="110" cy="110" r="78" pathLength="100" stroke="#e8602c" stroke-dasharray="20 80" stroke-dashoffset="0"/>
+              <circle cx="110" cy="110" r="78" pathLength="100" stroke="#e9b85c" stroke-dasharray="20 80" stroke-dashoffset="-20"/>
+              <circle cx="110" cy="110" r="78" pathLength="100" stroke="#7d9070" stroke-dasharray="20 80" stroke-dashoffset="-40"/>
+              <circle cx="110" cy="110" r="78" pathLength="100" stroke="#16293b" stroke-dasharray="30 70" stroke-dashoffset="-60"/>
+              <circle cx="110" cy="110" r="78" pathLength="100" stroke="#9aa8b4" stroke-dasharray="10 90" stroke-dashoffset="-90"/>
+            </g>
+            <text x="110" y="105" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#16293b">100%</text>
+            <text x="110" y="125" text-anchor="middle" font-size="9.5" letter-spacing="1.4" fill="#5d6f80">ЦЕНЫ ПОЕЗДКИ</text>
+          </svg>
+          <div class="legend">
+            <div class="legend__row"><span class="legend__dot" style="background:#e8602c"></span>Комиссия <b>20%</b></div>
+            <div class="legend__row"><span class="legend__dot" style="background:#e9b85c"></span>Топливо <b>20%</b></div>
+            <div class="legend__row"><span class="legend__dot" style="background:#7d9070"></span>Аренда <b>20%</b></div>
+            <div class="legend__row"><span class="legend__dot" style="background:#16293b"></span>Водителю <b>30%</b></div>
+            <div class="legend__row"><span class="legend__dot" style="background:#9aa8b4"></span>Прочее <b>10%</b></div>
+          </div>
+        </div>
+        <p class="chart-note">В Москве только агрегатору — 22,37% («Эконом») и 25,42% («Комфорт»); парк добавляет 1,4–15%.</p>
+      </div>
+
+      <div class="chart">
+        <h3>Экономика смены, тыс. ₽</h3>
+        <p class="sub">Москва, «Комфорт» на аренде. Сценарий A: 9,6 тыс. — выручка до комиссии.</p>
+        <p class="chart-scroll-hint">Прокрутите график вбок →</p>
+        <div class="chart-scroll">
+        <svg viewBox="0 0 720 340" role="img" aria-labelledby="wfTitle wfDesc">
+          <title id="wfTitle">Водопад экономики смены таксиста</title>
+          <desc id="wfDesc">Выручка 9,6 тыс. рублей; комиссия 2,9; аренда 2,75; топливо 1,6; мойка 0,4; налог 0,4; остаток 1,55 тыс. рублей.</desc>
+          <rect x="48" y="179.4" width="640" height="40.2" fill="#e8602c" opacity=".06"/>
+          <line x1="48" y1="179.4" x2="688" y2="179.4" stroke="#e8602c" stroke-opacity=".35" stroke-dasharray="4 4"/>
+          <line x1="48" y1="219.6" x2="688" y2="219.6" stroke="#e8602c" stroke-opacity=".35" stroke-dasharray="4 4"/>
+          <text x="688" y="171" text-anchor="end" font-size="11.5" fill="#a83c14">заявлено «чистыми» 3–4,5</text>
+
+          <g stroke="#e8dfd0">
+            <line x1="48" y1="300" x2="688" y2="300"/>
+            <line x1="48" y1="246.4" x2="688" y2="246.4"/>
+            <line x1="48" y1="192.8" x2="688" y2="192.8"/>
+            <line x1="48" y1="139.2" x2="688" y2="139.2"/>
+            <line x1="48" y1="85.6" x2="688" y2="85.6"/>
+            <line x1="48" y1="32" x2="688" y2="32"/>
+          </g>
+          <g font-size="12" fill="#8a9aa8" text-anchor="end">
+            <text x="40" y="304">0</text>
+            <text x="40" y="250.4">2</text>
+            <text x="40" y="196.8">4</text>
+            <text x="40" y="143.2">6</text>
+            <text x="40" y="89.6">8</text>
+            <text x="40" y="36">10</text>
+          </g>
+
+          <g stroke="#c9bda9" stroke-dasharray="3 3">
+            <line x1="116" y1="42.7" x2="154" y2="42.7"/>
+            <line x1="206" y1="120.4" x2="244" y2="120.4"/>
+            <line x1="296" y1="194.1" x2="334" y2="194.1"/>
+            <line x1="386" y1="237.0" x2="424" y2="237.0"/>
+            <line x1="476" y1="247.7" x2="514" y2="247.7"/>
+            <line x1="566" y1="258.5" x2="604" y2="258.5"/>
+          </g>
+
+          <g rx="3">
+            <rect x="64" y="42.7" width="52" height="257.3" rx="3" fill="#16293b"/>
+            <rect x="154" y="120.4" width="52" height="77.7" rx="3" fill="#e8602c"/>
+            <rect x="244" y="194.1" width="52" height="73.7" rx="3" fill="#e8602c" opacity=".82"/>
+            <rect x="334" y="237.0" width="52" height="42.9" rx="3" fill="#e8602c" opacity=".68"/>
+            <rect x="424" y="247.7" width="52" height="10.7" rx="3" fill="#e8602c" opacity=".55"/>
+            <rect x="514" y="258.5" width="52" height="10.7" rx="3" fill="#e8602c" opacity=".45"/>
+            <rect x="604" y="258.5" width="52" height="41.5" rx="3" fill="#4d6044"/>
+          </g>
+
+          <g font-size="13" font-weight="700" text-anchor="middle">
+            <text x="90" y="36" fill="#16293b">9,6</text>
+            <text x="180" y="114" fill="#a83c14">−2,9</text>
+            <text x="270" y="188" fill="#a83c14">−2,75</text>
+            <text x="360" y="231" fill="#a83c14">−1,6</text>
+            <text x="450" y="241" fill="#a83c14">−0,4</text>
+            <text x="540" y="252" fill="#a83c14">−0,4</text>
+            <text x="630" y="252" fill="#3f5236">1,55</text>
+          </g>
+          <g font-size="11.5" fill="#5d6f80" text-anchor="middle">
+            <text x="90" y="322">выручка</text>
+            <text x="180" y="322">комиссия</text>
+            <text x="270" y="322">аренда</text>
+            <text x="360" y="322">топливо</text>
+            <text x="450" y="322">мойка</text>
+            <text x="540" y="322">налог</text>
+            <text x="630" y="322">остаток</text>
+          </g>
+        </svg>
+        </div>
+        <p class="chart-note">Компоненты: комиссия 2,9; аренда 2,5–3; топливо 1,2–2; мойка 0,3–0,5; налог 0,4.</p>
+      </div>
+    </div>
+
+    <div class="callout callout--gold">
+      <b>Арифметика не сходится — это важно для калькулятора</b>
+      Если 9,6 тыс. ₽ — выручка до комиссии, остаток 0,8–2,3 тыс. ₽. Если это выплата после комиссии, чистыми выходит 3,7–5,2 тыс. ₽, что ближе к заявленным 3–4,5. Но тогда комиссию нельзя вычитать второй раз. Базу расчёта нужно зафиксировать до MVP: иначе цифры в калькуляторе разойдутся с ожиданиями водителя.
+    </div>
+
+    <div class="grid grid--2" style="margin-top:18px">
+      <div class="chart">
+        <h3>Курьеры: обещание и факт</h3>
+        <p class="sub">Тыс. ₽ в месяц; разные выборки.</p>
+        <div class="bars">
+          <div class="bar-row">
+            <span class="bar-label">Вакансии: до 150</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--gold" style="width:94%"></div></div>
+            <span class="bar-value">150</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Факт: верхний квартиль</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--accent" style="width:36%"></div></div>
+            <span class="bar-value">57,3</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Вакансии: от 48</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--gold" style="width:30%"></div></div>
+            <span class="bar-value">48</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Факт: медиана</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--accent" style="width:14%"></div></div>
+            <span class="bar-value">22,8</span>
+          </div>
+        </div>
+        <p class="chart-note">Вакансии — предложения рынка; факт — выплаты на платформе «Консоль». В Омске эксперимент дал 938,76 ₽ за 5 часов, около 190 ₽/час.</p>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0">
+        <table style="min-width:520px">
+          <caption>Доход: что известно</caption>
+          <thead>
+            <tr><th>Сегмент</th><th class="num">Чистыми / факт</th><th>Комментарий</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-strong">Таксист на аренде</td><td class="num">60–130 тыс. ₽/мес</td><td>РБК 60–120; МосФронт 80–130</td></tr>
+            <tr><td class="cell-strong">Таксист на своей</td><td class="num">80–160 тыс. ₽/мес</td><td>Выше, но свои ремонт и амортизация</td></tr>
+            <tr><td class="cell-strong">Автокурьер</td><td class="num">22,8 тыс. ₽/мес</td><td>Медиана выплат; верхний квартиль 57,3</td></tr>
+            <tr><td class="cell-strong">Дальнобойщик</td><td class="num">660–960 тыс. ₽/мес</td><td>Себестоимость фуры, не доход</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPS -->
+  <section id="apps">
+    <div class="sec-head">
+      <p class="eyebrow">Конкуренция</p>
+      <h2>Сторы уже заняты, но не тем, что болит</h2>
+      <p class="lede">Рабочие клиенты и радары коэффициентов собрали сотни тысяч установок. Учёт дохода — 1–3 тыс.: ниша есть, но платят мало.</p>
+    </div>
+
+    <div class="chart">
+      <h3>Скачивания в RuStore, минимальная оценка</h3>
+      <p class="sub">Шкала линейная: видно, насколько лидеры доминируют.</p>
+      <div class="bars">
+        <div class="bar-row">
+          <span class="bar-label">Яндекс Про</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--ink" style="width:100%"></div></div>
+          <span class="bar-value">1 млн+</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Taxsee Driver</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--ink" style="width:80%"></div></div>
+          <span class="bar-value">800 тыс.+</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Jump.Taxi</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--sage" style="width:20%"></div></div>
+          <span class="bar-value">200 тыс.+</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">MOZEN</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--sage" style="width:20%"></div></div>
+          <span class="bar-value">200 тыс.+</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Радар кэфа</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--muted" style="width:10%"></div></div>
+          <span class="bar-value">100 тыс.+</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">taxiCRM</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--muted" style="width:10%"></div></div>
+          <span class="bar-value">100 тыс.+</span>
+        </div>
+      </div>
+      <p class="chart-note">Google Play у Яндекс Про — 10 млн+, площадки несравнимы. ЭПЛ — 3 тыс.+, «Доход таксиста» — 1 тыс.+. «Радар Кэфа» заявляет 172 501 пользователя.</p>
+    </div>
+
+    <div class="callout callout--ink">
+      <b>Что это значит</b>
+      Не строить ещё один радар коэффициентов, моментальные выплаты или рабочее приложение: там 100–800 тыс. скачиваний и сильные игроки. Свободны проверка парка, поиск сменщика, юрподписка и клуб — то, что требует доверия и данных, а не API агрегатора.
+    </div>
+  </section>
+
+  <!-- HYPOTHESES -->
+  <section id="hypotheses">
+    <div class="sec-head">
+      <p class="eyebrow">Гипотезы</p>
+      <h2>Что реально закрывает боль: рейтинг из Москвы</h2>
+      <p class="lede">Оценка по пяти критериям, каждый 1–5: аудитория, сила боли, свобода ниши, привязка к номеру, простота сборки. Максимум — 25.</p>
+    </div>
+
+    <div class="chart">
+      <h3>Итоговый балл гипотез</h3>
+      <p class="sub">Красным — топ-3; зелёным — середина; серым — ниши, где уже тесно.</p>
+      <div class="bars">
+        <div class="bar-row">
+          <span class="bar-label">Проверка парка и арендодателя</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--accent" style="width:96%"></div></div>
+          <span class="bar-value">24</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Поиск сменщика</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--accent" style="width:88%"></div></div>
+          <span class="bar-value">22</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Юрподписка для таксиста</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--accent" style="width:80%"></div></div>
+          <span class="bar-value">20</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Антиштрафы и парковки</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:76%"></div></div>
+          <span class="bar-value">19</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Клуб скидок на СТО и шины</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:76%"></div></div>
+          <span class="bar-value">19</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Сменщик + страховка смены</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:72%"></div></div>
+          <span class="bar-value">18</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Расчёт чистыми</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--muted" style="width:64%"></div></div>
+          <span class="bar-value">16</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Здоровье и сон</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--muted" style="width:64%"></div></div>
+          <span class="bar-value">16</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Моментальные выплаты</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--muted" style="width:64%"></div></div>
+          <span class="bar-value">16</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Топливный кэшбэк</span>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill--muted" style="width:64%"></div></div>
+          <span class="bar-value">16</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid--3" style="margin-top:18px">
+      <article class="card">
+        <div class="mini">
+          <div class="mini__score">24<small>/25</small></div>
+          <div>
+            <h3>Проверка парка</h3>
+            <p>241 отзыв со средним 2,1/5; кейсы на 18–25 тыс. ₽; отзывы разбросаны. 99–199 ₽/мес или 49–99 ₽ за проверку; 5 тыс. платящих → 0,5–1 млн ₽/мес.</p>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="mini">
+          <div class="mini__score">22<small>/25</small></div>
+          <div>
+            <h3>Поиск сменщика</h3>
+            <p>376 тем на forum.taxi, многие без ответов. 99–299 ₽/мес; критическая масса и верификация. Запуск в одном округе, потом расширение.</p>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="mini">
+          <div class="mini__score">20<small>/25</small></div>
+          <div>
+            <h3>Юрподписка</h3>
+            <p>3 бесплатные консультации в месяц у Яндекс Про; споры с парком, штрафы, блокировки. 300–500 ₽/мес; нужен юрист и шаблоны.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="callout callout--orange">
+      <b>Синтез двух исследований</b>
+      Московский рейтинг ставит «чистыми за смену» на 16/25: ниша занята дашбордом STAX. Исследование рынка рекомендует его как MVP. Правильный вывод: калькулятор — бесплатный крючок и удержание, а деньги берутся с клуба, проверки парка или юрподписки. Отдельным продуктом он слаб.
+    </div>
+  </section>
+
+  <!-- BUILD -->
+  <section id="build">
+    <div class="sec-head">
+      <p class="eyebrow">Что строить</p>
+      <h2>Связка: клин → клуб → удержание</h2>
+      <p class="lede">Сначала бесплатный или дешёвый клин, который решает одну острую боль. Потом клуб с подпиской и партнёрской маржой. Потом калькулятор и юрпомощь, чтобы не уходили.</p>
+    </div>
+
+    <div class="flow">
+      <div class="flow__item">
+        <span>01 · клин</span>
+        <b>Проверка парка / сменщик</b>
+        <p>Вход по номеру, отзывы и история. Или клуб курьера — там конкурентов нет.</p>
+      </div>
+      <div class="flow__arrow" aria-hidden="true">→</div>
+      <div class="flow__item">
+        <span>02 · монетизация</span>
+        <b>Клуб 490–990 ₽/мес</b>
+        <p>Юрпомощь, ОСГОП/ОСАГО, СТО, шины, мойки, медосмотр, ЭПЛ.</p>
+      </div>
+      <div class="flow__arrow" aria-hidden="true">→</div>
+      <div class="flow__item">
+        <span>03 · удержание</span>
+        <b>«Чистыми за смену»</b>
+        <p>Реальная ставка ₽/час и рекомендации. Бесплатно или в составе клуба.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Идеи: цена, маржа, сложность, реалистичность на VPS</caption>
+        <thead>
+          <tr><th>Идея</th><th>Кому</th><th>Цена</th><th>Маржа</th><th>Сложность</th><th>На VPS</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cell-strong">Клуб водителя такси</td><td>Таксисты</td><td>490–990 ₽/мес</td><td>Подписка + 10–30% партнёрка</td><td><span class="chip chip--gold">средняя</span></td><td><span class="chip chip--sage">да</span></td>
+          </tr>
+          <tr>
+            <td class="cell-strong">Клуб курьера</td><td>Курьеры</td><td>199–399 ₽/мес</td><td>Подписка + партнёрка</td><td><span class="chip chip--gold">средняя</span></td><td><span class="chip chip--sage">да</span></td>
+          </tr>
+          <tr>
+            <td class="cell-strong">«Чистыми за смену»</td><td>Таксисты, курьеры</td><td>199–299 ₽/мес</td><td>Подписка</td><td><span class="chip chip--sage">низкая</span></td><td><span class="chip chip--sage">да</span></td>
+          </tr>
+          <tr>
+            <td class="cell-strong">Юрподписка</td><td>Таксисты</td><td>300–500 ₽/мес</td><td>Подписка</td><td><span class="chip chip--gold">средняя</span></td><td><span class="chip chip--gold">да, с юристом</span></td>
+          </tr>
+          <tr>
+            <td class="cell-strong">Школа и аттестация КИС АРТ</td><td>Новые таксисты</td><td>1 500–3 000 ₽ разово</td><td>70–90%</td><td><span class="chip chip--sage">низкая</span></td><td><span class="chip chip--sage">да</span></td>
+          </tr>
+          <tr>
+            <td class="cell-strong">ЭПЛ/ЭТрН для ИП</td><td>Перевозчики</td><td>100–150 ₽/ТС/мес</td><td>20–40%</td><td><span class="chip chip--gold">средняя</span></td><td><span class="chip chip--gold">партнёрка</span></td>
+          </tr>
+          <tr>
+            <td class="cell-strong">Подписка дальнобойщика</td><td>Owner-operators</td><td>990–1 990 ₽/мес</td><td>Подписка + партнёрка</td><td><span class="chip chip--red">высокая</span></td><td><span class="chip chip--gold">частично</span></td>
+          </tr>
+          <tr>
+            <td class="cell-strong">Парковки для фур</td><td>Перевозчики</td><td>Комиссия 10–20%</td><td>Средняя</td><td><span class="chip chip--red">высокая</span></td><td><span class="chip chip--muted">нет</span></td>
+          </tr>
+          <tr>
+            <td class="cell-strong">Топливная карта</td><td>Все</td><td>Интерчейндж</td><td>Тонкая</td><td><span class="chip chip--red">высокая</span></td><td><span class="chip chip--muted">нет</span></td>
+          </tr>
+          <tr>
+            <td class="cell-strong">Телематика для малых парков</td><td>B2B</td><td>300–800 ₽/объект</td><td>30–50%</td><td><span class="chip chip--gold">средняя</span></td><td><span class="chip chip--gold">реселлер</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Для команды на VPS реалистичны первые пять. Парковки, топливная карта и телематика требуют поля, лицензий или капитала.</p>
+  </section>
+
+  <!-- WORLD -->
+  <section id="world">
+    <div class="sec-head">
+      <p class="eyebrow">Мир</p>
+      <h2>Кто выжил, кто закрылся и почему</h2>
+      <p class="lede">Подписки на аналитику живут, но дешёво. Продукты против платформ умирают. Брокеры без капитала уходят в банкротство или продажу.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Сервисы вокруг водителей: статус и цена</caption>
+        <thead>
+          <tr><th>Продукт</th><th>Что делает</th><th>Цена</th><th>Статус</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="cell-strong">Gridwise</td><td>Аналитика заработка, аэропорты, события</td><td>$14,99/мес; $9 при годовой</td><td><span class="chip chip--sage">жив</span></td></tr>
+          <tr><td class="cell-strong">Solo</td><td>P&amp;L по платформам, налоги, гарантия дневного заработка</td><td>$8–30/мес</td><td><span class="chip chip--sage">жив</span></td></tr>
+          <tr><td class="cell-strong">Everlance</td><td>Учёт пробега и расходов</td><td>$10,99–19,99/мес</td><td><span class="chip chip--gold">куплен Motus, 2025</span></td></tr>
+          <tr><td class="cell-strong">Mystro</td><td>Мультиаппинг, автопринятие заказов</td><td>$18,99/мес</td><td><span class="chip chip--gold">жив, репутация просела</span></td></tr>
+          <tr><td class="cell-strong">Para</td><td>Оффер-аналитика, ParaPass</td><td>Было $18/мес</td><td><span class="chip chip--red">закрыт, 2024</span></td></tr>
+          <tr><td class="cell-strong">TruckSmarter</td><td>Лоадборд, AI-диспетчер, факторинг</td><td>$0 / $49 / 1,5%</td><td><span class="chip chip--sage">жив, $25 млн B</span></td></tr>
+          <tr><td class="cell-strong">Truck Parking Club</td><td>Бронирование стоянок для фур</td><td>$15–25/ночь</td><td><span class="chip chip--sage">жив, 7 200 локаций</span></td></tr>
+          <tr><td class="cell-strong">Convoy</td><td>Цифровая перевозка</td><td>—</td><td><span class="chip chip--red">закрыт, 2023</span></td></tr>
+          <tr><td class="cell-strong">Uber Freight</td><td>Цифровой брокер</td><td>—</td><td><span class="chip chip--red">9 кварталов убытка</span></td></tr>
+          <tr><td class="cell-strong">HyreCar</td><td>Аренда авто под такси</td><td>—</td><td><span class="chip chip--red">банкротство, 2023</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout--ink">
+      <b>Главный урок</b>
+      Продукты против платформ живут плохо: Uber и Lyft давят на оффер-аналитику, Para закрылся, Mystro потерял репутацию. Выжили те, кто не воевал с платформами: налоги, льготы, парковки, загрузки. Convoy сжёг более $900 млн при оценке $3,8 млрд и ушёл Flexport примерно за $16 млн. sennder вышел в прибыль только в 2026 на выручке около €1 млрд — меньше обещанных €1,4 млрд.
+    </div>
+  </section>
+
+  <!-- RISKS -->
+  <section id="risks">
+    <div class="sec-head">
+      <p class="eyebrow">Риски и неизвестное</p>
+      <h2>Что может убить бизнес и чего мы не знаем</h2>
+      <p class="lede">Главный риск — не конкуренты, а низкий ARPU, высокий отток и операционка. Главный пробел — нет публичных данных о готовности платить.</p>
+    </div>
+
+    <div class="grid grid--3">
+      <article class="risk"><h3>Противодействие платформ</h3><p>API не дают; оффер-аналитика под давлением; Para закрылся. В РФ риск ниже, но доступа к данным нет.</p></article>
+      <article class="risk"><h3>Низкий ARPU</h3><p>$5–20/мес. Одна подписка не прокормит: нужны партнёрские комиссии, страховка или B2B.</p></article>
+      <article class="risk"><h3>Высокий отток</h3><p>Только 4% водителей Uber остаются через год (2017); ~13%/мес — неофициальная оценка. Нужен постоянный приток.</p></article>
+      <article class="risk"><h3>Операционка</h3><p>Скидки, юристы и страховки — это люди и договоры, а не код. Без партнёров клуб пустой.</p></article>
+      <article class="risk"><h3>Регулирование</h3><p>Агентский договор на страхование, персональные данные, реклама финансовых услуг. Проверять до продаж.</p></article>
+      <article class="risk"><h3>Экосистемы</h3><p>Яндекс и Купер могут добавить те же льготы бесплатно. Дифференциация — независимость и юрпомощь, а не скидка.</p></article>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Расхождения и открытые вопросы</caption>
+        <thead>
+          <tr><th>Вопрос</th><th>Что известно</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="cell-strong">Готовность платить за клуб в РФ</td><td>Публичных данных нет: ни проникновения подписок, ни CAC, ни оттока. Нужен полевой тест, а не опрос «нравится ли».</td></tr>
+          <tr><td class="cell-strong">Экономика смены</td><td>База не зафиксирована. Если 9,6 тыс. — выручка до комиссии, чистыми 0,8–2,3 тыс. ₽; если после — 3,7–5,2 тыс. ₽. Заявленные 3–4,5 сходятся только со вторым сценарием, но тогда комиссия вычитается дважды.</td></tr>
+          <tr><td class="cell-strong">Доход курьеров</td><td>Вакансии обещают 48–150 тыс. ₽/мес, медиана фактических выплат — 22,8 тыс. ₽. Разные выборки и статусы; для модели брать нижнюю границу.</td></tr>
+          <tr><td class="cell-strong">Расходы таксистов и дальнобойщиков</td><td>Оценки коммерческих агрегаторов (МосФронт, DriveJob), могут быть смещены в сторону привлекательности вакансий.</td></tr>
+          <tr><td class="cell-strong">Закрытие Para</td><td>Вторичный источник: Business Insider со ссылкой на сообщения Reddit; первичного объявления компании нет. Уверенность средняя.</td></tr>
+          <tr><td class="cell-strong">Скачивания приложений</td><td>RuStore и Google Play дают разные цифры: Яндекс Про — 1 млн+ и 10 млн+. Сравнивать площадки нельзя.</td></tr>
+          <tr><td class="cell-strong">Нападения на таксистов</td><td>Общей статистики МВД нет, только отдельные кейсы. Оценка риска — качественная.</td></tr>
+          <tr><td class="cell-strong">Здоровье таксистов</td><td>Нет московского исследования. Международный обзор 2025 года: депрессия 14,3–60,5%, тревожность 24,1–47%, стресс 19–55%.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- NEXT -->
+  <section id="next">
+    <div class="sec-head">
+      <p class="eyebrow">План</p>
+      <h2>Что сделать за четыре недели</h2>
+      <p class="lede">Сначала спрос и цена, потом MVP и партнёры; юридику — до первых продаж. Один сегмент, не два.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step"><b>20–30 интервью</b><span>Таксисты и курьеры, разные города и графики. Вопрос не «нравится ли», а «платил бы сейчас».</span></div>
+      <div class="step"><b>Тест цены</b><span>490 ₽/мес для таксистов, 299 ₽ для курьеров. Для проверки парка — 99, 149 и 199 ₽ на трёх группах.</span></div>
+      <div class="step"><b>MVP за 2–4 недели</b><span>Telegram-бот или PWA, VPS, Postgres, ЮKassa. Без API агрегаторов. 10–20 первых пользователей из интервью.</span></div>
+      <div class="step"><b>Партнёры</b><span>2–3 страховых брокера, 2 сети СТО, 1 юрфирма, 1 сервис ЭПЛ. Без партнёров клуб пустой.</span></div>
+      <div class="step"><b>Юркомплаенс до продаж</b><span>Агентский договор на страхование, персональные данные, реклама финансовых услуг. Выбрать один сегмент: таксисты — выше чек, курьеры — пустее.</span></div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sources">
+    <div class="sec-head">
+      <p class="eyebrow">Источники</p>
+      <h2>Ключевые ссылки</h2>
+      <p class="lede">Полные списки — в двух исходных файлах. Цифры в отчёте взяты из них; расхождения отмечены в разделе «Риски».</p>
+    </div>
+
+    <div class="sources">
+      <ol>
+        <li><a href="https://t-j.ru/taxi-price-structure" target="_blank" rel="noreferrer">Т—Ж — структура цены поездки</a></li>
+        <li><a href="https://www.mosfronttaxi.ru/articles/skolko-zarabatyvaet-voditel-taksi-v-moskve" target="_blank" rel="noreferrer">МосФронт — заработок водителя такси</a></li>
+        <li><a href="https://t-j.ru/news/yandex-taxi-interview" target="_blank" rel="noreferrer">Т—Ж — интервью гендиректора Яндекс Такси</a></li>
+        <li><a href="https://stax.ru/soprovozhdenie-voditelya" target="_blank" rel="noreferrer">STAX PRO — сопровождение водителя</a></li>
+        <li><a href="https://stax.ru/epl-prilozhenie" target="_blank" rel="noreferrer">STAX — электронный путевой лист</a></li>
+        <li><a href="https://stax.ru/osgop-dlya-taksi" target="_blank" rel="noreferrer">STAX — ОСГОП для такси</a></li>
+        <li><a href="https://pro.yandex.ru/ru-ru/moskva/knowledge-base/taxi/privilege-program/loyalty-bonuses" target="_blank" rel="noreferrer">Яндекс Про — программа лояльности</a></li>
+        <li><a href="https://www.retail.ru/articles/skolko-zarabatyvayut-kurery-v-2026-godu-realnye-dokhody-stavki-i-usloviya-raboty" target="_blank" rel="noreferrer">Retail.ru — доходы курьеров в 2026</a></li>
+        <li><a href="https://t-j.ru/dostavka-stat" target="_blank" rel="noreferrer">Т—Ж — сколько зарабатывают курьеры</a></li>
+        <li><a href="https://kurer-msk.ru/blog/kurer-yandeks-edy-napryamuyu-cherez-sluzhbu-ili-park" target="_blank" rel="noreferrer">kurer-msk — льготы курьерам</a></li>
+        <li><a href="https://ati.su/prices" target="_blank" rel="noreferrer">ATI.SU — тарифы</a></li>
+        <li><a href="https://ati.su/" target="_blank" rel="noreferrer">ATI.SU — биржа грузов</a></li>
+        <li><a href="https://kontur.ru/logistika/spravka/22576-elektronnye_transportnye_nakladnye" target="_blank" rel="noreferrer">Контур.Логистика — ЭТрН с 01.09.2026</a></li>
+        <li><a href="https://drivejob.ru/blog/raskhody-dalnobojshchika-2026-sebestoimost-rejsa-polnyj-raschet" target="_blank" rel="noreferrer">DriveJob — расходы дальнобойщика</a></li>
+        <li><a href="https://help.gridwise.io/hc/en-us/articles/360061691773-How-Much-Does-Gridwise-Cost" target="_blank" rel="noreferrer">Gridwise — цена</a></li>
+        <li><a href="https://www.businessinsider.com/uber-lyft-gigu-mystro-rideshare-apps-2025-7" target="_blank" rel="noreferrer">Business Insider — Uber и Lyft против сторонних приложений</a></li>
+        <li><a href="https://www.cnbc.com/2023/10/19/bezos-backed-freight-firm-convoy-shuts-down-read-ceo-memo-here.html" target="_blank" rel="noreferrer">CNBC — закрытие Convoy</a></li>
+        <li><a href="https://www.dat.com/company/news-events/news-releases/dat-to-acquire-convoy-platform-from-flexport" target="_blank" rel="noreferrer">DAT — покупка платформы Convoy</a></li>
+        <li><a href="https://www.freightwaves.com/news/trucksmarter-raises-25m-to-grow-owner-operator-ecosystem" target="_blank" rel="noreferrer">FreightWaves — TruckSmarter, $25 млн</a></li>
+        <li><a href="https://www.prnewswire.com/news-releases/truck-parking-club-secures-growth-investment-from-argentum-capital-partners-302913531.html" target="_blank" rel="noreferrer">Truck Parking Club — инвестиции</a></li>
+        <li><a href="https://www.cnbc.com/2017/04/20/only-4-percent-of-uber-drivers-remain-after-a-year-says-report.html" target="_blank" rel="noreferrer">CNBC — 4% водителей Uber остаются через год</a></li>
+        <li><a href="https://www.mskagency.ru/materials/3500583" target="_blank" rel="noreferrer">АГН «Москва» — 200 тыс. такси в агломерации</a></li>
+        <li><a href="https://daily.afisha.ru/news/112234-v-moskve-na-odnu-mashinu-taksi-prihoditsya-okolo-150-zhiteley" target="_blank" rel="noreferrer">Афиша Daily — 87,4 тыс. такси в Москве</a></li>
+        <li><a href="https://www.forum.taxi/viewforum.php?f=102" target="_blank" rel="noreferrer">Forum.taxi — поиск сменщика</a></li>
+        <li><a href="https://www.rustore.ru/catalog/app/ru.yandex.taximeter" target="_blank" rel="noreferrer">RuStore — Яндекс Про</a></li>
+        <li><a href="https://medvestnik.ru/content/news/pochti-dve-treti-rossiiskih-voditelei-nazvali-predreisovye-medosmotry-formalnymi.html" target="_blank" rel="noreferrer">Медвестник — медосмотры таксистов</a></li>
+        <li><a href="https://os-taxi.ru/news/za-2025-god-na-moskovskih-dorogah-kolichestvo-avarij-s-taksi-sokratilos-na-6-5-procenta" target="_blank" rel="noreferrer">ОС Такси — ДТП с такси за 2025</a></li>
+        <li><a href="https://www.kommersant.ru/doc/7550140" target="_blank" rel="noreferrer">Коммерсант — аттестация КИС «АРТ»</a></li>
+        <li><a href="https://www.vedomosti.ru/business/articles/2024/06/28/1046352-issledovanie-samozanyatim" target="_blank" rel="noreferrer">Ведомости — смены 12–15 часов</a></li>
+      </ol>
+    </div>
+    <p class="table-note">Исходные файлы: <a href="research-driver-services-2026-12-02.md">research-driver-services-2026-12-02.md</a> · <a href="research-moscow-taxi-pains-2026-12-02.md">research-moscow-taxi-pains-2026-12-02.md</a></p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>Сводный отчёт по двум исследованиям от 02.12.2026. Не юридическая консультация; цифры — из источников, расхождения отмечены.</span>
+    <span>MultiTool · firestarter-research-bln-1</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const menu = document.querySelector('.toc__mobile');
+  if (!menu) return;
+  const close = () => { menu.open = false; };
+  menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
+  document.addEventListener('click', (event) => {
+    if (menu.open && !menu.contains(event.target)) close();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.open) close();
+  });
+})();
+</script>
+
+</body>
+</html>
+
