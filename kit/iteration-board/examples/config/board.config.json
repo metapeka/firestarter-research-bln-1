@@ -1,0 +1,83 @@
+{
+  "title": "Конфиг",
+  "layout": "document",
+  "header": {
+    "placement": "topbar",
+    "brand": { "label": "Кит", "href": "index.html", "badge": "v0.4" },
+    "menu": {
+      "mode": "tabs",
+      "label": "Разделы",
+      "items": [
+        { "label": "Обзор", "href": "index.html", "active": true },
+        { "label": "Список", "href": "list.html" },
+        { "label": "Деталь", "href": "detail.html" }
+      ]
+    },
+    "actions": [
+      { "label": "Блоки", "href": "../catalog/index.html" },
+      { "label": "Лейауты", "href": "../layouts/index.html" },
+      { "label": "Навигация", "href": "../navigation/index.html" },
+      { "label": "Шаблоны", "href": "../templates/index.html" }
+    ]
+  },
+  "pages": {
+    "index": {
+      "template": "overview",
+      "data": {
+        "title": "Конфиг",
+        "eyebrow": "фаза 3.6",
+        "lead": "Страницы собраны из board.config.json командой board config. Ни одного build-скрипта: страница — данные.",
+        "badges": ["done"],
+        "meta": [["Команда", "board config"], ["Страниц", "3"]],
+        "highlights": [
+          { "value": "1", "label": "файл конфига" },
+          { "value": "3", "label": "страницы" },
+          { "value": "3", "label": "шаблона" },
+          { "value": "0", "label": "CSS в страницах" }
+        ],
+        "sections": [
+          { "number": "01", "title": "Конфиг", "text": "board.config.json описывает лейаут, шапку и страницы.", "href": "index.html", "status": "done" },
+          { "number": "02", "title": "Список", "text": "Страница из шаблона list: фильтры и карточки.", "href": "list.html", "status": "done" },
+          { "number": "03", "title": "Деталь", "text": "Страница из шаблона detail с чек-листом и врезкой.", "href": "detail.html", "status": "done" }
+        ],
+        "note": "Реестр и CLI — в ките; конфиг описывает только проект. Неизвестное поле — ошибка сборки."
+      }
+    },
+    "list": {
+      "template": "list",
+      "data": {
+        "title": "Список",
+        "eyebrow": "шаблон list",
+        "lead": "Элементы с фильтрами по статусу: страница из конфига, шапка общая.",
+        "badges": ["active"],
+        "meta": [["Команда", "board config"], ["Каркас", "board"]],
+        "showFilters": true,
+        "items": [
+          { "id": "01", "number": "01", "title": "loadConfig", "text": "Читает и валидирует конфиг.", "href": "#load", "status": "done", "meta": ["config.mjs"] },
+          { "id": "02", "number": "02", "title": "validateConfig", "text": "Неизвестное поле — ошибка.", "href": "#validate", "status": "done", "meta": ["config.mjs"] },
+          { "id": "03", "number": "03", "title": "renderConfigPage", "text": "Собирает одну страницу.", "href": "#render", "status": "active", "meta": ["config.mjs"] }
+        ]
+      }
+    },
+    "detail": {
+      "template": "detail",
+      "data": {
+        "title": "Деталь",
+        "eyebrow": "шаблон detail",
+        "lead": "Чек-лист и правая колонка: ещё одна страница из того же конфига.",
+        "badges": ["partial"],
+        "meta": [["Команда", "board config"], ["Каркас", "detail"]],
+        "items": [
+          { "text": "Конфиг и CLI", "status": "done", "note": "3.6" },
+          { "text": "Примеры из конфига", "status": "active", "note": "3.6" },
+          { "text": "Гейты", "status": "planned", "note": "3.6" }
+        ],
+        "note": "Страницы конфига собираются шаблонами; блоки добавляются командой board add.",
+        "aside": [
+          { "label": "Обзор", "href": "index.html", "status": "done" },
+          { "label": "Список", "href": "list.html", "status": "done" }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "version": "0.5",
+  "rules": [
+    {
+      "id": "TOK-001",
+      "title": "Нет сырых цветов в компонентах",
+      "severity": "error",
+      "area": "tokens",
+      "mode": "auto",
+      "check": "tools/integrations/raw-values/check.mjs",
+      "good": "background: var(--surface-card);",
+      "bad": "background: #fffdf9;"
+    },
+    {
+      "id": "TOK-002",
+      "title": "Компонент использует semantic или component-токен",
+      "severity": "error",
+      "area": "tokens",
+      "mode": "manual",
+      "check": "Ревью CSS: нет var(--color-*) и var(--space-*) в компонентах",
+      "good": "border-color: var(--border-strong);",
+      "bad": "border-color: var(--color-ink-900);"
+    },
+    {
+      "id": "TOK-003",
+      "title": "Новый токен описан в DESIGN.md",
+      "severity": "warn",
+      "area": "tokens",
+      "mode": "manual",
+      "check": "Строка токена есть в таблице DESIGN.md",
+      "good": "`--accent` добавлен в таблицу семантики",
+      "bad": "Токен есть в CSS, но не в документации"
+    },
+    {
+      "id": "TOK-004",
+      "title": "Пары текст/фон проходят WCAG AA",
+      "severity": "error",
+      "area": "tokens",
+      "mode": "auto",
+      "check": "tools/integrations/contrast/check.mjs",
+      "good": "text / surface = 13.21",
+      "bad": "text / surface = 3.10"
+    },
+    {
+      "id": "TOK-005",
+      "title": "Тема переопределяет все semantic-токены",
+      "severity": "error",
+      "area": "tokens",
+      "mode": "auto",
+      "check": "tools/integrations/theme-audit/audit.mjs",
+      "good": "dark: 37/37",
+      "bad": "dark: 31/37, шесть токенов наследуют свет"
+    },
+    {
+      "id": "A11Y-001",
+      "title": "На странице ровно один main",
+      "severity": "error",
+      "area": "a11y",
+      "mode": "auto",
+      "check": "board check --a11y",
+      "good": "<main>…</main>",
+      "bad": "Два <main> на странице"
+    },
+    {
+      "id": "A11Y-002",
+      "title": "У изображения есть alt",
+      "severity": "error",
+      "area": "a11y",
+      "mode": "auto",
+      "check": "board check --a11y",
+      "good": "<img src=\"…\" alt=\"Схема\">",
+      "bad": "<img src=\"…\">"
+    },
+    {
+      "id": "A11Y-003",
+      "title": "Кнопка и ссылка имеют доступное имя",
+      "severity": "error",
+      "area": "a11y",
+      "mode": "auto",
+      "check": "board check --a11y",
+      "good": "<button aria-label=\"Закрыть\">×</button>",
+      "bad": "<button>×</button>"
+    },
+    {
+      "id": "A11Y-004",
+      "title": "aria-controls и aria-labelledby ссылаются на id",
+      "severity": "error",
+      "area": "a11y",
+      "mode": "auto",
+      "check": "board check --a11y",
+      "good": "aria-controls=\"nav-panel\" + id=\"nav-panel\"",
+      "bad": "aria-controls=\"nav-panel\" без id"
+    },
+    {
+      "id": "A11Y-005",
+      "title": "Фокус видим",
+      "severity": "error",
+      "area": "a11y",
+      "mode": "manual",
+      "check": "Tab по странице; :focus-visible в теме",
+      "good": "outline: 2px solid var(--focus-ring);",
+      "bad": "outline: none;"
+    },
+    {
+      "id": "A11Y-006",
+      "title": "Таблица с th и прокруткой",
+      "severity": "error",
+      "area": "a11y",
+      "mode": "auto",
+      "check": "board check --a11y",
+      "good": "<div class=\"table-scroll\"><table><th>…",
+      "bad": "Широкая таблица без .table-scroll"
+    },
+    {
+      "id": "STRUCT-001",
+      "title": "Страница — данные, не HTML",
+      "severity": "error",
+      "area": "structure",
+      "mode": "manual",
+      "check": "Ревью: страница собрана шаблоном или блоками",
+      "good": "board.config.json + board config",
+      "bad": "Ручной HTML с разметкой блоков"
+    },
+    {
+      "id": "STRUCT-002",
+      "title": "Блок есть в реестре",
+      "severity": "error",
+      "area": "structure",
+      "mode": "auto",
+      "check": "board check --blocks",
+      "good": "{ \"type\": \"table\", … }",
+      "bad": "{ \"type\": \"my-table\", … }"
+    },
+    {
+      "id": "STRUCT-003",
+      "title": "В теле страницы нет style",
+      "severity": "error",
+      "area": "structure",
+      "mode": "auto",
+      "check": "renderShell / guard",
+      "good": "CSS в theme.css",
+      "bad": "<style>…</style> в body"
+    },
+    {
+      "id": "STRUCT-004",
+      "title": "Нет undefined, NaN и [object Object]",
+      "severity": "error",
+      "area": "structure",
+      "mode": "auto",
+      "check": "renderShell / guard",
+      "good": "Текст и числа подставлены",
+      "bad": "undefined в атрибуте"
+    },
+    {
+      "id": "STRUCT-005",
+      "title": "Ссылки и артефакты свежие",
+      "severity": "error",
+      "area": "structure",
+      "mode": "auto",
+      "check": "board check --links; build --check",
+      "good": "Ссылки целы, HTML актуален",
+      "bad": "href на удалённый файл; устаревший HTML"
+    },
+    {
+      "id": "DOC-001",
+      "title": "У интеграции есть решение D-xxx",
+      "severity": "warn",
+      "area": "docs",
+      "mode": "manual",
+      "check": "Строка в decisions.md и запись в integrations/data.json",
+      "good": "D-011: берём contrast-гейт",
+      "bad": "Код добавлен без решения"
+    },
+    {
+      "id": "DOC-002",
+      "title": "Круг записан в ROUNDS",
+      "severity": "warn",
+      "area": "docs",
+      "mode": "manual",
+      "check": "Запись с гипотезой, доказательствами и отклонением",
+      "good": "## 8.1 Токены — [x]",
+      "bad": "Коммит без записи"
+    },
+    {
+      "id": "DOC-003",
+      "title": "У компонента есть спецификация",
+      "severity": "warn",
+      "area": "docs",
+      "mode": "manual",
+      "check": "Шаблон templates/component.md заполнен",
+      "good": "Anatomy, states, a11y, edge cases",
+      "bad": "Только название и скриншот"
+    },
+    {
+      "id": "DOC-004",
+      "title": "У паттерна есть запись",
+      "severity": "warn",
+      "area": "docs",
+      "mode": "manual",
+      "check": "Шаблон templates/pattern.md заполнен",
+      "good": "Problem, solution, anatomy, examples",
+      "bad": "Набор скриншотов без правила"
+    },
+    {
+      "id": "MOTION-001",
+      "title": "Длительность и easing из шкалы",
+      "severity": "warn",
+      "area": "motion",
+      "mode": "manual",
+      "check": "Нет случайных .2s/.3s вне tokens.css",
+      "good": "transition: background var(--duration-base) ease;",
+      "bad": "transition: background .23s linear;"
+    },
+    {
+      "id": "MOTION-002",
+      "title": "Reduced motion учтён",
+      "severity": "error",
+      "area": "motion",
+      "mode": "auto",
+      "check": "tokens.css: prefers-reduced-motion",
+      "good": "transition-duration: .01ms !important;",
+      "bad": "Анимация игнорирует настройку"
+    },
+    {
+      "id": "ICON-001",
+      "title": "Иконка на сетке 24px и из шкалы размеров",
+      "severity": "warn",
+      "area": "icons",
+      "mode": "manual",
+      "check": "SVG viewBox 0 0 24 24; размер из --icon-size-*",
+      "good": "width: var(--icon-size-md); height: var(--icon-size-md);",
+      "bad": "width: 23px; height: 23px;"
+    },
+    {
+      "id": "CONTENT-001",
+      "title": "Нет lorem ipsum и пустых заглушек",
+      "severity": "warn",
+      "area": "content",
+      "mode": "manual",
+      "check": "Поиск lorem, TODO, TBD, «текст будет позже»",
+      "good": "Реальный пример данных",
+      "bad": "Lorem ipsum dolor sit amet"
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "title": "Вики интеграций",
+  "updated": "2026-12-01",
+  "rule": "Одна интеграция — один ID, один слой, один файл. Нет ID и пути удаления — нет интеграции.",
+  "entries": [
+    {
+      "id": "INT-001",
+      "title": "Таксономия поведения",
+      "source": "vercel-labs/ui",
+      "sourceUrl": "https://github.com/vercel-labs/ui",
+      "license": "MIT",
+      "layer": "behavior",
+      "status": "active",
+      "date": "2026-11-30",
+      "what": "Focus recovery, dismissal, popup, selection, typeahead, drag. Взяли чек-лист, не пакет.",
+      "before": "Поведение проверялось на глаз; отдельного раздела в GATES не было.",
+      "after": "Раздел «Поведение и доступность» и FSM в BEHAVIOR.md; зависимостей нет.",
+      "files": [
+        "`docs/iteration-system/GATES.md`",
+        "`docs/iteration-system/BEHAVIOR.md`"
+      ],
+      "disable": "Удалить раздел и FSM; код не меняется.",
+      "remove": "Убрать разделы, строку реестра и ссылку в ROUNDS.",
+      "risk": "Таксономия чужая; проверка ручная."
+    },
+    {
+      "id": "INT-002",
+      "title": "A11y, FSM, ритм и offline",
+      "source": "zygiu-zygis/basecoat-ui-mcp",
+      "sourceUrl": "https://github.com/zygiu-zygis/basecoat-ui-mcp",
+      "license": "MIT",
+      "layer": "checks",
+      "status": "active",
+      "date": "2026-11-30",
+      "what": "Статические a11y-правила, FSM-рецепты, rhythm/density, offline/read-only. CSS, 62 компонента и MCP не брали.",
+      "before": "Guard ловил разметку, но не a11y; ритм не был описан.",
+      "after": "`--a11y`, `BEHAVIOR.md`, `RHYTHM.md`, offline-гейт; зависимостей нет.",
+      "files": [
+        "`src/a11y.mjs`",
+        "`docs/iteration-system/GATES.md`",
+        "`docs/iteration-system/RHYTHM.md`",
+        "`tools/ci.sh`"
+      ],
+      "disable": "Отключить `--a11y` в CI; правила остаются документацией.",
+      "remove": "Удалить `src/a11y.mjs`, флаг `--a11y`, гейт и разделы.",
+      "risk": "Правила статические; axe и поведение — ручная проверка."
+    },
+    {
+      "id": "INT-003",
+      "title": "Три уровня токенов, семантика и слои",
+      "source": "curiositech/some_claude_skills",
+      "sourceUrl": "https://github.com/curiositech/some_claude_skills",
+      "license": "MIT",
+      "layer": "tokens",
+      "status": "active",
+      "date": "2026-12-01",
+      "what": "Три уровня: primitive → semantic → component. Слои settings → components; полный ITCSS не берём. OKLCH отложен: значения оставлены hex, вид не меняется.",
+      "before": "`:root` — один слой: палитра и семантика смешаны, 20 токенов.",
+      "after": "`tokens.css`: палитра, семантика, component-токены; `theme.css` — только компоненты.",
+      "files": [
+        "`src/tokens.css`",
+        "`src/theme.css`",
+        "`docs/iteration-system/DESIGN.md`"
+      ],
+      "disable": "Убрать импорт `tokens.css` из сборки темы; вернуть прежний `:root` из git.",
+      "remove": "Удалить `tokens.css`, склейку в `shell.mjs`, строку реестра и тест токенов.",
+      "risk": "OKLCH не включён: конвертация значений — отдельный круг. Полный ITCSS не нужен одному CSS-файлу."
+    },
+    {
+      "id": "INT-004",
+      "title": "Скелет `tokens.css` и `DESIGN.md`",
+      "source": "gabelul/stitch-kit",
+      "sourceUrl": "https://github.com/gabelul/stitch-kit",
+      "license": "Apache-2.0",
+      "layer": "tokens",
+      "status": "active",
+      "date": "2026-12-01",
+      "what": "Скелет surface/text/border/state, шкалы, `DESIGN.md`; темы opt-in через `data-theme`.",
+      "before": "20 токенов, нет dark/high-contrast, нет DESIGN.md.",
+      "after": "`tokens.css` с тремя уровнями; `DESIGN.md` с таблицами; dark и high-contrast.",
+      "files": [
+        "`src/tokens.css`",
+        "`docs/iteration-system/DESIGN.md`"
+      ],
+      "disable": "Убрать блоки `[data-theme]` и импорт токенов; вернуть прежний `:root`.",
+      "remove": "Удалить темы из `tokens.css`, таблицы из DESIGN.md, строку и тест.",
+      "risk": "Темы не подключены переключателем: только opt-in атрибут. Google Fonts не добавляли."
+    },
+    {
+      "id": "INT-005",
+      "title": "Семантические роли и пары",
+      "source": "Railly/tinte + shadcn-ui/ui",
+      "sourceUrl": "https://github.com/Railly/tinte",
+      "license": "MIT",
+      "layer": "tokens",
+      "status": "active",
+      "date": "2026-12-01",
+      "what": "Семантические роли surface/text/border/accent/state и пары фон-текст.",
+      "before": "`--paper`, `--ink`, `--orange`; пары не проверяются.",
+      "after": "Семантика и compatibility-алиасы; пары проверяет contrast-гейт.",
+      "files": [
+        "`src/tokens.css`",
+        "`tools/integrations/contrast/pairs.json`"
+      ],
+      "disable": "Убрать semantic-алиасы; вернуть старые имена.",
+      "remove": "Удалить semantic-слой, пары, строку и тест контраста.",
+      "risk": "Малый оранжевый текст в legacy-компонентах использует `--accent`; новый код — `--text-accent`."
+    },
+    {
+      "id": "INT-006",
+      "title": "Контраст-гейт",
+      "source": "glebis/humane-agentic-design",
+      "sourceUrl": "https://github.com/glebis/humane-agentic-design",
+      "license": "MIT",
+      "layer": "checks",
+      "status": "active",
+      "date": "2026-12-01",
+      "what": "WCAG AA по 9 парам × 3 темы; var() резолвится, альфа композитится. APCA не берём: черновой.",
+      "before": "axe вручную; контраст не в CI.",
+      "after": "`tools/integrations/contrast/check.mjs` + `pairs.json`; CI-гейт.",
+      "files": [
+        "`tools/integrations/contrast/check.mjs`",
+        "`tools/integrations/contrast/pairs.json`",
+        "`tests/contrast.test.mjs`"
+      ],
+      "disable": "Убрать шаг из `tools/ci.sh`; скрипт оставить.",
+      "remove": "Удалить папку contrast, тест, шаг CI, строку реестра.",
+      "risk": "Проверяются пары токенов, не каждый селектор. APCA не включён."
+    },
+    {
+      "id": "INT-007",
+      "title": "Аудит тем",
+      "source": "murphytrueman/design-system-ops",
+      "sourceUrl": "https://github.com/murphytrueman/design-system-ops",
+      "license": "MIT",
+      "layer": "checks",
+      "status": "active",
+      "date": "2026-12-01",
+      "what": "37 theme-dependent токенов × 3 темы; tier leakage component → primitive.",
+      "before": "Нет регламента полноты темы.",
+      "after": "`tools/integrations/theme-audit/audit.mjs`, `THEME-AUDIT.md`, CI-гейт.",
+      "files": [
+        "`tools/integrations/theme-audit/audit.mjs`",
+        "`docs/iteration-system/THEME-AUDIT.md`",
+        "`tests/theme-audit.test.mjs`"
+      ],
+      "disable": "Не запускать аудит; тема не меняется.",
+      "remove": "Удалить папку theme-audit, документ, тест, шаг CI, строку.",
+      "risk": "Наличие и ссылки, не качество оттенка; контраст — отдельный гейт."
+    },
+    {
+      "id": "INT-008",
+      "title": "Motion и иконки",
+      "source": "Owl-Listener/designer-skills",
+      "sourceUrl": "https://github.com/Owl-Listener/designer-skills",
+      "license": "MIT",
+      "layer": "tokens",
+      "status": "active",
+      "date": "2026-12-01",
+      "what": "6 длительностей 50–600, easing, stagger, reduced-motion; сетка иконок 24px.",
+      "before": "`transition: .15s ease`; шкалы нет.",
+      "after": "`--duration-*`, `--ease-*`, `--icon-size-*`; reduced-motion в `tokens.css`.",
+      "files": [
+        "`src/tokens.css`",
+        "`docs/iteration-system/DESIGN.md`"
+      ],
+      "disable": "Убрать токены движения; вернуть прежние transition.",
+      "remove": "Удалить motion/icon-токены, строку и тест токенов.",
+      "risk": "Существующие переходы сохраняют `ease`; новые кривые — для нового кода."
+    },
+    {
+      "id": "INT-009",
+      "title": "Реестр правил и шаблоны документации",
+      "source": "ommakes/Skills + b-end + rampstack + components.build",
+      "sourceUrl": "https://github.com/ommakes/Skills",
+      "license": "MIT / Apache-2.0",
+      "layer": "docs",
+      "status": "active",
+      "date": "2026-12-01",
+      "what": "24 правила: ID, severity, mode, проверка. Шаблоны спецификации компонента и паттерна.",
+      "before": "Тесты без ID; документация компонентов не шаблонизирована.",
+      "after": "`rules.json`, `RULES.md`, `templates/component.md`, `templates/pattern.md`.",
+      "files": [
+        "`rules.json`",
+        "`docs/iteration-system/RULES.md`",
+        "`docs/iteration-system/templates/component.md`",
+        "`docs/iteration-system/templates/pattern.md`",
+        "`tests/rules.test.mjs`"
+      ],
+      "disable": "Не подключать `rules.json` к CI; шаблоны остаются.",
+      "remove": "Удалить `rules.json`, RULES.md, шаблоны, тест, строку.",
+      "risk": "10 правил ручные; regex b-end не копировали; Apache NOTICE не требуется — код не копировали."
+    },
+    {
+      "id": "INT-010",
+      "title": "Гейт на литералы и покрытие витрины",
+      "source": "zakariaf + dembrandt + shadcn + natdexterra",
+      "sourceUrl": "https://github.com/zakariaf/Flutter-Skills",
+      "license": "MIT",
+      "layer": "checks",
+      "status": "active",
+      "date": "2026-12-01",
+      "what": "Гейт на hex/rgb/hsl вне `tokens.css`; покрытие 12 блоков в каталоге и kitchen-sink.",
+      "before": "Литералы могли просочиться; покрытие витрины вручную.",
+      "after": "`tools/integrations/raw-values/`, `tools/integrations/coverage/`, CI.",
+      "files": [
+        "`tools/integrations/raw-values/check.mjs`",
+        "`tools/integrations/coverage/check.mjs`",
+        "`tests/raw-values.test.mjs`",
+        "`tests/coverage.test.mjs`"
+      ],
+      "disable": "Убрать шаги из CI; проверки остаются скриптами.",
+      "remove": "Удалить папки raw-values и coverage, тесты, шаги CI, строку.",
+      "risk": "Цвета, не размеры; покрытие по каталогу и kitchen-sink, не по всем страницам."
+    }
+  ]
+}

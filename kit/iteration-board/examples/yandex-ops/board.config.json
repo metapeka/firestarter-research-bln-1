@@ -1,0 +1,215 @@
+{
+  "title": "yandex-ops",
+  "layout": "document",
+  "header": {
+    "placement": "topbar",
+    "brand": { "label": "yandex-ops", "href": "index.html", "badge": "пилот · фаза 4" },
+    "menu": {
+      "mode": "tabs",
+      "label": "Разделы",
+      "items": [
+        { "label": "Обзор", "href": "index.html", "active": true },
+        { "label": "Роадмап", "href": "roadmap.html" },
+        { "label": "Эксперимент", "href": "experiment.html" },
+        { "label": "Инфраструктура", "href": "infrastructure.html" }
+      ]
+    },
+    "actions": [
+      { "label": "Кит", "href": "../templates/index.html" },
+      { "label": "Каталог", "href": "../catalog/index.html" }
+    ]
+  },
+  "pages": {
+    "index": {
+      "template": "overview",
+      "data": {
+        "title": "yandex-ops",
+        "eyebrow": "пилот конструктора · фаза 4",
+        "lead": "Роадмап-борд проекта yandex-ops, собранный китом из board.config.json. Источник — ROADMAP-CHECKLIST.md (данные не менялись).",
+        "badges": ["active"],
+        "meta": [["Сборка", "board config"], ["Страниц", "4"]],
+        "highlights": [
+          { "value": "8", "label": "этапов" },
+          { "value": "4", "label": "страницы" },
+          { "value": "160", "label": "тестов проекта" },
+          { "value": "0", "label": "CSS в страницах" }
+        ],
+        "sections": [
+          { "number": "01", "title": "Роадмап", "text": "Этапы 0–7 с чек-листами и готовностью.", "href": "roadmap.html", "status": "active" },
+          { "number": "02", "title": "Эксперимент", "text": "Прогон на test.rkshmsk.ru: счётчик, host, verify, цель.", "href": "experiment.html", "status": "done" },
+          { "number": "03", "title": "Инфраструктура", "text": "Решения, инструменты и пробелы.", "href": "infrastructure.html", "status": "partial" }
+        ],
+        "note": "Пилот пример — в examples/yandex-ops. Живой yandex-ops не трогаем; разворачивание — по слову владельца.",
+        "noteTone": "info"
+      }
+    },
+    "roadmap": {
+      "template": "roadmap",
+      "data": {
+        "title": "Роадмап",
+        "eyebrow": "8 этапов",
+        "lead": "Этапы с чек-листами. Живые гейты Директа (1–3) ждут тестового кабинета; sitemap/recrawl — восстановления файлов Sitemap у Яндекса.",
+        "badges": ["active"],
+        "meta": [["Источник", "ROADMAP-CHECKLIST.md"], ["Каркас", "document"]],
+        "showGraph": true,
+        "phases": [
+          {
+            "number": "0",
+            "title": "Каркас",
+            "items": [
+              { "text": "Node + TypeScript, MCP SDK, SQLite-журнал", "status": "done" },
+              { "text": "Адаптер CLI polyakov: spawn, --json, коды, таймауты", "status": "done" },
+              { "text": "Конверт ответа {ok, data, units_left, request_id, warnings}", "status": "done" },
+              { "text": "Журнал plans/calls, состояния apply", "status": "done" }
+            ]
+          },
+          {
+            "number": "1",
+            "title": "Директ: чтение",
+            "note": "код готов, живой гейт ⛔",
+            "items": [
+              { "text": "11 read-инструментов", "status": "done" },
+              { "text": "Allowlist полей, таймауты отчёта", "status": "done" },
+              { "text": "Golden-фикстуры --json по 9 read", "status": "planned" },
+              { "text": "Сверить сводку за 7 дней с интерфейсом", "status": "planned" },
+              { "text": "Проверить живой 429 и Retry-After", "status": "planned" }
+            ]
+          },
+          {
+            "number": "2",
+            "title": "Директ: неденежная запись",
+            "note": "код готов, живой гейт ⛔",
+            "items": [
+              { "text": "6 write-планов и W0 apply", "status": "done" },
+              { "text": "Снимок состояния, changes, state_hash", "status": "done" },
+              { "text": "Идемпотентность по plan_id", "status": "done" },
+              { "text": "Dry-run 6 команд на живом кабинете", "status": "planned" },
+              { "text": "Подтвердить запись перечитыванием", "status": "planned" },
+              { "text": "Создать секрет apply.secret", "status": "done" }
+            ]
+          },
+          {
+            "number": "3",
+            "title": "Директ: деньги и структура",
+            "note": "код готов, живой гейт ⛔",
+            "items": [
+              { "text": "Деньги: ставка, корректировки, бюджет, стратегия", "status": "done" },
+              { "text": "Состояние: pause, resume, archive, unarchive", "status": "done" },
+              { "text": "Структура: кампании, группы, объявления, ретаргетинг", "status": "done" },
+              { "text": "Пределы: 50 объектов, 20 write/час, 5 параллельных", "status": "done" },
+              { "text": "Dry-run 19 write-команд на живом кабинете", "status": "planned" },
+              { "text": "Подтвердить ставку, бюджет, структуру", "status": "planned" }
+            ]
+          },
+          {
+            "number": "4",
+            "title": "Вебмастер",
+            "note": "чтение ✅, запись 🟡",
+            "items": [
+              { "text": "Read: hosts, диагностика", "status": "done" },
+              { "text": "Свой адаптер /v4, 429 Retry-After", "status": "done" },
+              { "text": "Страница /webmaster", "status": "done" },
+              { "text": "Токен hostinfo, 3 подтверждённых сайта", "status": "done" },
+              { "text": "5 безопасных write: host_add, verify, sitemap_add, recrawl", "status": "done" },
+              { "text": "Живой гейт: host_add + verify VERIFIED", "status": "done" },
+              { "text": "sitemap_add/recrawl: файлы Sitemap read-only у Яндекса", "status": "rejected" },
+              { "text": "Вендоринг stufently — только при нужде", "status": "planned" }
+            ]
+          },
+          {
+            "number": "5",
+            "title": "Метрика",
+            "note": "чтение ✅, запись 🟡",
+            "items": [
+              { "text": "4 read: counters, counter_get, goals, report", "status": "done" },
+              { "text": "Проверка на 3 счётчиках", "status": "done" },
+              { "text": "create: счётчик и цель — HTTP-планы", "status": "done" },
+              { "text": "Удаления refuse hard_floor до HTTP", "status": "done" },
+              { "text": "Логика записи, без повторов на 5xx/429", "status": "done" },
+              { "text": "Живой гейт: счётчик 114771766 и цель 710837414", "status": "done" },
+              { "text": "code_status пока CS_ERR_UNKNOWN", "status": "partial" }
+            ]
+          },
+          {
+            "number": "6",
+            "title": "Режимы и YOLO",
+            "items": [
+              { "text": "readonly запрещает write-планы", "status": "done" },
+              { "text": "hitl строит планы, применяет человек", "status": "done" },
+              { "text": "yolo сам применяет состояние и keywords_add", "status": "done" },
+              { "text": "Жёсткие полы вне YOLO", "status": "done" },
+              { "text": "Тумблеры YANDEX_OPS_MODE_DIRECT_*", "status": "done" },
+              { "text": "Гейт один для плана и apply", "status": "done" },
+              { "text": "Негативные тесты; всего 160/160", "status": "done" }
+            ]
+          },
+          {
+            "number": "7",
+            "title": "Приёмка",
+            "note": "не начата",
+            "items": [
+              { "text": "28 проверок по §4 плана", "status": "planned" },
+              { "text": "Обязательны №10, 15, 19, 20, 21, 22, 28", "status": "planned" },
+              { "text": "Прогон на тестовом кабинете, отчёт", "status": "planned" }
+            ]
+          }
+        ]
+      }
+    },
+    "experiment": {
+      "template": "detail",
+      "data": {
+        "title": "Эксперимент test.rkshmsk.ru",
+        "eyebrow": "прогон на тестовом стенде",
+        "lead": "Типовые задачи на тестовом стенде: счётчик, host, verify, цель. Прод не тронут; удаления не включаем.",
+        "badges": ["done"],
+        "meta": [["Счётчик", "114771766"], ["Цель", "710837414"], ["Сайт", "test.rkshmsk.ru"]],
+        "items": [
+          { "text": "Владелец: apply.secret, hitl, разрешение на тест", "status": "done", "note": "разрешено" },
+          { "text": "Метрика: счётчик 114771766 создан, код выложен", "status": "done", "note": "live" },
+          { "text": "Сайт: код счётчика в BaseLayout → dist → выложено", "status": "done", "note": "live" },
+          { "text": "Вебмастер: host добавлен (план 36161aa1)", "status": "done", "note": "live" },
+          { "text": "Сайт VERIFIED по META_TAG", "status": "done", "note": "09:03:36" },
+          { "text": "Sitemap: файл выложен (67 URL)", "status": "done", "note": "67 URL" },
+          { "text": "Sitemap добавление: файлы Sitemap read-only", "status": "rejected", "note": "внешнее" },
+          { "text": "Переобход: недоступен вместе с Sitemap", "status": "rejected", "note": "внешнее" },
+          { "text": "Цель 710837414 создана (URL contain /kontakty/)", "status": "done", "note": "live" },
+          { "text": "Выкладка через serverhub: снимок, rsync, откат", "status": "done", "note": "2b70d45" },
+          { "text": "GitHub main запушен = 6fc04dc", "status": "done", "note": "push" },
+          { "text": "code_status перепроверен — CS_ERR_UNKNOWN", "status": "partial", "note": "внешнее" }
+        ],
+        "note": "«—» в источнике означает снято/внешняя блокировка, а не упущение: sitemap и recrawl ждут восстановления файлов Sitemap у Яндекса.",
+        "aside": [
+          { "label": "Обзор", "href": "index.html", "status": "done" },
+          { "label": "Роадмап", "href": "roadmap.html", "status": "active" },
+          { "label": "Инфраструктура", "href": "infrastructure.html", "status": "partial" }
+        ]
+      }
+    },
+    "infrastructure": {
+      "template": "list",
+      "data": {
+        "title": "Инфраструктура и решения",
+        "eyebrow": "решения и пробелы",
+        "lead": "Решения по инфраструктуре, инструменты и открытые вопросы.",
+        "badges": ["partial"],
+        "meta": [["Источник", "ROADMAP-CHECKLIST.md"], ["Каркас", "board"]],
+        "showFilters": true,
+        "itemsTitle": "Решения",
+        "items": [
+          { "id": "01", "number": "01", "title": "Приватный GitHub metapeka/yandex-ops", "text": "Свой репозиторий.", "href": "#", "status": "done", "meta": ["github"] },
+          { "id": "02", "number": "02", "title": "Рабочая ветка multitool/yandex-ops", "text": "main — базовая линия.", "href": "#", "status": "done", "meta": ["git"] },
+          { "id": "03", "number": "03", "title": "Изоляция от agent-bridge", "text": "Чужой проект, не трогаем.", "href": "#", "status": "done", "meta": ["граница"] },
+          { "id": "04", "number": "04", "title": "Локальный read-only веб-MVP", "text": "Сводка, кампании, Метрика, Вебмастер.", "href": "#", "status": "done", "meta": ["web"] },
+          { "id": "05", "number": "05", "title": "Тесты: web, webmaster, HTTP-планы", "text": "Всего 160/160.", "href": "#", "status": "done", "meta": ["tests"] },
+          { "id": "06", "number": "06", "title": "MCP yandex-ops в MultiTool", "text": "Сейчас в конфиге только agent-bridge.", "href": "#", "status": "planned", "meta": ["mcp"] },
+          { "id": "07", "number": "07", "title": "Секрет W0 apply", "text": "~/.config/yandex-ops/apply.secret, chmod 600; применён в эксперименте.", "href": "#", "status": "done", "meta": ["секрет"] },
+          { "id": "08", "number": "08", "title": "Отдельный профиль MultiTool для Яндекса", "text": "scripts/multitool-yandex.sh — отложено решением владельца.", "href": "#", "status": "planned", "meta": ["профиль"] },
+          { "id": "09", "number": "09", "title": "Канонический план в docs/ репозитория", "text": "Сейчас ссылка внешняя.", "href": "#", "status": "planned", "meta": ["docs"] },
+          { "id": "10", "number": "10", "title": "Реструктуризация src/tools по §6", "text": "Вместе с golden-фикстурами.", "href": "#", "status": "planned", "meta": ["refactor"] },
+          { "id": "11", "number": "11", "title": "Место проекта в Orca", "text": "/mnt/f/... — решение владельца.", "href": "#", "status": "planned", "meta": ["orca"] }
+        ]
+      }
+    }
+  }
+}

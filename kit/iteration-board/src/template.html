@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>{{PAGE_TITLE}}</title>
+  <style>
+{{STYLES}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <div class="shell">
+{{BODY}}
+  </div>
+
+  <script>
+    let articles = [];
+    try {
+      const filterScope = document.querySelector(".filters")?.dataset.boardScope;
+      articles = [...document.querySelectorAll(
+        filterScope ? `${filterScope} .iteration, ${filterScope} .card[data-status]` : ".iteration, .card[data-status]",
+      )];
+    } catch {
+      articles = [...document.querySelectorAll(".iteration, .card[data-status]")];
+    }
+    const links = [...document.querySelectorAll(".nav__item")];
+    const filters = [...document.querySelectorAll(".filter[data-filter]")];
+    const search = document.querySelector("[data-board-search], #search");
+    const expand = document.querySelector("[data-board-expand], #expand");
+    let currentFilter = "all";
+
+    function applyFilters() {
+      const query = (search?.value || "").trim().toLowerCase();
+      for (const article of articles) {
+        const statusOk = currentFilter === "all" || article.dataset.status === currentFilter;
+        const haystack = article.dataset.search || article.textContent.toLowerCase();
+        const textOk = !query || haystack.includes(query);
+        article.hidden = !(statusOk && textOk);
+      }
+      for (const link of links) {
+        const target = document.querySelector(link.getAttribute("href"));
+        link.hidden = target ? target.hidden : false;
+      }
+    }
+
+    for (const button of filters) {
+      button.addEventListener("click", () => {
+        currentFilter = button.dataset.filter;
+        for (const other of filters) other.classList.toggle("is-active", other === button);
+        applyFilters();
+      });
+    }
+
+    search?.addEventListener("input", applyFilters);
+
+    expand?.addEventListener("click", () => {
+      const folds = [...document.querySelectorAll("details.fold")];
+      const open = folds.some((fold) => !fold.open);
+      folds.forEach((fold) => { fold.open = open; });
+      expand.textContent = open ? "Свернуть журналы" : "Раскрыть журналы";
+    });
+
+    let printFolds = [];
+    window.addEventListener("beforeprint", () => {
+      printFolds = [...document.querySelectorAll("details.fold")].filter((fold) => !fold.open);
+      printFolds.forEach((fold) => { fold.open = true; });
+    });
+    window.addEventListener("afterprint", () => {
+      printFolds.forEach((fold) => { fold.open = false; });
+      printFolds = [];
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const hash = `#${entry.target.id}`;
+        for (const link of links) link.classList.toggle("is-current", link.getAttribute("href") === hash);
+      }
+    }, { rootMargin: "-15% 0px -70% 0px" });
+
+    articles.forEach((article) => observer.observe(article));
+
+    for (const tabs of document.querySelectorAll("[data-tabs]")) {
+      const buttons = [...tabs.querySelectorAll("[role='tab']")];
+      const panels = [...tabs.querySelectorAll("[role='tabpanel']")];
+      if (buttons.length === 0) continue;
+      const select = (button) => {
+        for (const other of buttons) {
+          const active = other === button;
+          other.classList.toggle("is-active", active);
+          other.setAttribute("aria-selected", String(active));
+          other.tabIndex = active ? 0 : -1;
+        }
+        for (const panel of panels) {
+          panel.hidden = panel.id !== button.getAttribute("aria-controls");
+        }
+      };
+      buttons.forEach((button, index) => {
+        button.addEventListener("click", () => select(button));
+        button.addEventListener("keydown", (event) => {
+          if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+          event.preventDefault();
+          const step = event.key === "ArrowRight" ? 1 : -1;
+          const next = buttons[(index + step + buttons.length) % buttons.length];
+          next.focus();
+          select(next);
+        });
+      });
+      select(buttons[0]);
+    }
+
+    function openHashDetails() {
+      if (!location.hash) return;
+      let target = null;
+      try {
+        target = document.querySelector(location.hash);
+      } catch {
+        return;
+      }
+      const details = target instanceof HTMLDetailsElement ? target : target?.closest("details");
+      if (details) {
+        details.open = true;
+        details.scrollIntoView({ block: "start" });
+      }
+    }
+    window.addEventListener("hashchange", openHashDetails);
+    openHashDetails();
+
+    for (const header of document.querySelectorAll("[data-nav]")) {
+      if (!header.classList.contains("hdr--sidebar") && !header.classList.contains("hdr--floating")) continue;
+      const toggle = header.querySelector(".hdr__toggle");
+      if (!toggle) continue;
+      header.dataset.drawer = "";
+      const close = () => {
+        header.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+      };
+      toggle.addEventListener("click", () => {
+        const open = header.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(open));
+        if (open) {
+          const first = header.querySelector(".menu a");
+          first?.focus();
+        }
+      });
+      header.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && header.classList.contains("is-open")) {
+          event.preventDefault();
+          close();
+          toggle.focus();
+        }
+      });
+      header.querySelectorAll("a").forEach((link) => link.addEventListener("click", close));
+    }
+  </script>
+</body>
+</html>

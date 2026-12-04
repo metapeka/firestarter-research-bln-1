@@ -1,0 +1,196 @@
+{
+  "title": "Витрина блоков",
+  "layout": "document",
+  "lead": "Двенадцать блоков, их данные и пустые состояния. Страница собрана из page.json без ручного CSS.",
+  "blocks": [
+    {
+      "type": "detail-header",
+      "id": "top",
+      "eyebrow": "iteration-board kit · v0.4",
+      "title": "Витрина блоков",
+      "lead": "Двенадцать блоков, их данные и пустые состояния. Страница собрана из `page.json` без ручного CSS.",
+      "badges": [
+        { "label": "3.1 реестр", "status": "done" },
+        { "label": "3.2 витрина", "status": "active" }
+      ],
+      "meta": [
+        { "label": "Блоков", "value": "12" },
+        { "label": "Тестов", "value": "18" },
+        { "label": "Сборка", "value": "build.mjs" }
+      ],
+      "links": [
+        { "label": "Пустые состояния", "href": "#empty-states" },
+        { "label": "Наверх", "href": "#top" },
+        { "label": "К итерациям", "href": "../../../../docs/iterations/dashboard.html?v=0.9" }
+      ]
+    },
+    {
+      "type": "stats",
+      "label": "Сводка витрины",
+      "items": [
+        { "value": "12", "label": "блоков в реестре" },
+        { "value": "12", "label": "стабильных" },
+        { "value": "18", "label": "тестов схемы" },
+        { "value": "12", "label": "пустых состояний" },
+        { "value": "1", "label": "файл CSS" },
+        { "value": "0", "label": "CSS в странице" }
+      ]
+    },
+    {
+      "type": "filters",
+      "id": "filters-demo",
+      "label": "Фильтры карточек",
+      "options": [
+        { "value": "all", "label": "Все", "count": 3, "active": true },
+        { "value": "done", "label": "Готово", "count": 2 },
+        { "value": "active", "label": "В работе", "count": 1 }
+      ],
+      "search": { "label": "Поиск", "placeholder": "блок, поле, состояние" }
+    },
+    {
+      "type": "cards",
+      "title": "Блоки",
+      "items": [
+        {
+          "number": "01",
+          "title": "Данные",
+          "text": "Страница хранит только `type` и поля блока.",
+          "href": "#top",
+          "status": "done",
+          "meta": ["page.json", "без HTML"]
+        },
+        {
+          "number": "02",
+          "title": "Схема",
+          "text": "Обязательные поля и перечни проверяются до сборки.",
+          "href": "#top",
+          "status": "done",
+          "meta": ["validateBlocks", "код 1"]
+        },
+        {
+          "number": "03",
+          "title": "Тема",
+          "text": "Палитра, типографика и блоки живут в одном CSS.",
+          "href": "#top",
+          "status": "active",
+          "meta": ["theme.css", "v0.4"]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "blocks-table",
+      "title": "Реестр в таблице",
+      "columns": [
+        { "key": "block", "label": "Блок" },
+        { "key": "purpose", "label": "Назначение" },
+        { "key": "state", "label": "Статус" }
+      ],
+      "rows": [
+        { "block": "stats", "purpose": "Числа и подписи", "state": "stable" },
+        { "block": "cards", "purpose": "Сетка карточек", "state": "stable" },
+        { "block": "table", "purpose": "Колонки и строки", "state": "stable" },
+        { "block": "checklist", "purpose": "Пункты и прогресс", "state": "stable" },
+        { "block": "timeline", "purpose": "События по датам", "state": "stable" },
+        { "block": "callout", "purpose": "Врезка с тоном", "state": "stable" }
+      ]
+    },
+    {
+      "type": "checklist",
+      "id": "checklist-demo",
+      "title": "Чек-лист витрины",
+      "showProgress": true,
+      "items": [
+        { "text": "Реестр блоков и схема", "status": "done", "note": "3.1" },
+        { "text": "Витрина kitchen-sink", "status": "active", "note": "3.2" },
+        { "text": "Превью 1440 и 390", "status": "active", "note": "3.2" },
+        { "text": "Лейауты", "status": "planned", "note": "3.3" },
+        { "text": "Ручной CSS в страницах", "status": "rejected", "note": "запрещён" }
+      ]
+    },
+    {
+      "type": "timeline",
+      "id": "timeline-demo",
+      "title": "Хронология кита",
+      "events": [
+        {
+          "date": "2026-11-30",
+          "title": "Кит v0.3",
+          "text": "Тема, роадмап-борд, валидация итераций.",
+          "status": "done"
+        },
+        {
+          "date": "2026-11-30",
+          "title": "Кит v0.4",
+          "text": "Реестр блоков, `board check --blocks`, 18 тестов.",
+          "status": "done"
+        },
+        {
+          "date": "2026-11-30",
+          "title": "Витрина",
+          "text": "Все блоки и пустые состояния на одной странице.",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "id": "callout-demo",
+      "tone": "warn",
+      "title": "Граница кита",
+      "text": "Страница задаёт только блоки и данные. CSS, разметка и пустые состояния живут в ките."
+    },
+    {
+      "type": "tabs",
+      "id": "tabs-layers",
+      "label": "Слои страницы",
+      "items": [
+        {
+          "label": "Данные",
+          "content": "`page.json` хранит заголовок страницы и массив блоков. Ни одной CSS-строки."
+        },
+        {
+          "label": "Схема",
+          "content": "`registry.mjs` проверяет тип, обязательные поля и перечни. Ошибка — код 1."
+        },
+        {
+          "label": "Тема",
+          "content": "`theme.css` — единственный источник палитры, типографики и компонентов."
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "id": "graph-demo",
+      "title": "Готовность этапов",
+      "max": 100,
+      "unit": "%",
+      "bars": [
+        { "label": "0. Процесс", "value": 100 },
+        { "label": "1. Кит", "value": 100 },
+        { "label": "2. Второй кейс", "value": 100 },
+        { "label": "3.1 Реестр", "value": 100 },
+        { "label": "3.2 Витрина", "value": 50, "note": "в работе" },
+        { "label": "3.3–3.8", "value": 0 }
+      ]
+    },
+    {
+      "type": "aside",
+      "id": "aside-demo",
+      "title": "Связанное",
+      "items": [
+        { "label": "Реестр блоков", "href": "#top", "status": "done" },
+        { "label": "Пустые состояния", "href": "#empty-states", "status": "active" },
+        { "label": "Решения", "href": "#top" }
+      ],
+      "note": "Документация полей — `docs/iteration-system/BLOCKS.md`."
+    },
+    {
+      "type": "footer",
+      "id": "page-footer",
+      "note": "Собрано из page.json. Руками не править.",
+      "links": [{ "label": "Реестр блоков", "href": "#blocks-table" }],
+      "command": "node kit/iteration-board/examples/kitchen-sink/build.mjs"
+    }
+  ]
+}
